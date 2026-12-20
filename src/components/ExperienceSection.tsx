@@ -15,7 +15,6 @@ export function ExperienceSection() {
                 <span className={`company-mark ${job.mark}`}>
                   <img src={job.logo} alt={job.logoAlt} className="company-logo" loading="lazy" />
                 </span>
-                <h3>{job.company}</h3>
               </a>
               <span className="dates">{job.dates}</span>
             </div>
