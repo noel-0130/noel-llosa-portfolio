@@ -26,9 +26,8 @@ export const TECH = {
   aws: { id: 'aws', name: 'AWS', icon: icon('aws.svg'), url: 'https://aws.amazon.com/' },
   docker: { id: 'docker', name: 'Docker', icon: icon('docker.svg'), url: 'https://www.docker.com/' },
   buildkite: { id: 'buildkite', name: 'Buildkite', icon: icon('buildkite.svg'), url: 'https://buildkite.com/' },
-  rollback: { id: 'rollback', name: 'Rollback', icon: icon('rollback.svg'), note: 'Deployment & monitoring' },
+  rollbar: { id: 'rollbar', name: 'Rollbar', icon: icon('rollbar.svg'), url: 'https://rollbar.com/' },
   rspec: { id: 'rspec', name: 'RSpec', icon: icon('rspec.svg'), url: 'https://rspec.info/' },
-  argus: { id: 'argus', name: 'Argus', icon: icon('argus.svg'), note: 'Automated testing' },
   github: { id: 'github', name: 'GitHub', icon: icon('github.svg'), url: 'https://github.com/' },
   claudeCode: { id: 'claude-code', name: 'Claude Code', icon: icon('claude-code.svg'), url: 'https://code.claude.com/docs/en/overview' },
   coderabbit: { id: 'coderabbit', name: 'CodeRabbit', icon: icon('coderabbit.svg'), url: 'https://www.coderabbit.ai/' },
@@ -43,6 +42,7 @@ export const TECH = {
   manualTesting: { id: 'manual-testing', name: 'Manual testing', icon: icon('manual-testing.svg'), note: 'Testing practice' },
   nestjs: { id: 'nestjs', name: 'NestJS', icon: icon('nestjs.svg'), url: 'https://nestjs.com/' },
   typescript: { id: 'typescript', name: 'TypeScript', icon: icon('typescript.svg'), url: 'https://www.typescriptlang.org/' },
+  delphi: { id: 'delphi', name: 'Delphi', icon: icon('delphi.svg'), url: 'https://www.embarcadero.com/products/delphi' },
 } satisfies Record<string, TechItem>;
 
 export type TechKey = keyof typeof TECH;

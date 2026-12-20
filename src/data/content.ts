@@ -1,4 +1,6 @@
 import { TECH, type TechItem } from './techCatalog';
+import accentureLogo from '../assets/company/accenture.svg';
+import jeonsoftLogo from '../assets/company/jeonsoft.svg';
 
 export type TechGroup = {
   label: string;
@@ -8,6 +10,9 @@ export type TechGroup = {
 export type Job = {
   company: string;
   mark: 'ac' | 'je';
+  url: string;
+  logo: string;
+  logoAlt: string;
   dates: string;
   title: string;
   summary: string;
@@ -18,12 +23,15 @@ export const jobs: Job[] = [
   {
     company: 'Accenture',
     mark: 'ac',
+    url: 'https://www.accenture.com/',
+    logo: accentureLogo,
+    logoAlt: 'Accenture logo',
     dates: 'Nov 2025 – Aug 2026',
     title: 'Custom Software Engineer Senior Analyst',
     summary:
-      'I adapted a multi-tenant Rails app to different clients’ needs, fixed bugs, wrote RSpec tests, and reviewed code.',
+      'I customized features in a multi-tenant Ruby on Rails application to meet different client needs. I also fixed bugs, wrote RSpec tests, and participated in code reviews.',
     stack: [
-      { label: 'Languages', items: [TECH.ruby, TECH.javascript] },
+      { label: 'Languages', items: [TECH.ruby, TECH.javascript, TECH.typescript] },
       { label: 'Frontend', items: [TECH.html, TECH.css, TECH.react, TECH.nextjs, TECH.haml] },
       { label: 'UI libraries', items: [TECH.materialUi, TECH.tailwind, TECH.bootstrap] },
       { label: 'Backend', items: [TECH.rails] },
@@ -31,8 +39,8 @@ export const jobs: Job[] = [
       { label: 'Cache & background jobs', items: [TECH.redis, TECH.sidekiq] },
       { label: 'Cloud & containers', items: [TECH.aws, TECH.docker] },
       { label: 'CI/CD automation', items: [TECH.buildkite] },
-      { label: 'Deployment & monitoring', items: [TECH.rollback] },
-      { label: 'Automated testing', items: [TECH.rspec, TECH.argus] },
+      { label: 'Deployment & monitoring', items: [TECH.rollbar] },
+      { label: 'Automated testing', items: [TECH.rspec] },
       { label: 'Version control', items: [TECH.github] },
       { label: 'Development & review', items: [TECH.claudeCode, TECH.coderabbit] },
       { label: 'Planning & documentation', items: [TECH.jira, TECH.confluence] },
@@ -41,11 +49,15 @@ export const jobs: Job[] = [
   {
     company: 'Jeonsoft Corporation',
     mark: 'je',
+    url: 'https://jeonsoft.com/',
+    logo: jeonsoftLogo,
+    logoAlt: 'JeonSoft logo',
     dates: 'Mar 2021 – Sep 2025',
     title: 'Software Developer',
     summary:
-      'I led a team of three developers and built payroll, timekeeping, and employee self-service features for clients.',
+      'I built and maintained payroll, timekeeping, and employee self-service features based on client requirements. I also led a team.',
     stack: [
+      { label: 'Languages', items: [TECH.ruby, TECH.delphi] },
       { label: 'Frontend', items: [TECH.html, TECH.css, TECH.javascript] },
       { label: 'UI libraries', items: [TECH.webix, TECH.bootstrap] },
       { label: 'Backend', items: [TECH.nodejs, TECH.expressjs, TECH.rails] },
@@ -117,7 +129,7 @@ export const resume = {
       bullets: [
         'Customized features in a Ruby on Rails application for different tenants and fixed bugs.',
         'Wrote RSpec tests, reviewed code, and documented features in Confluence.',
-        'Used Buildkite for automated builds and deployments and Rollback for deployment and monitoring.',
+        'Used Buildkite for automated builds and deployments and Rollbar for deployment and monitoring.',
       ],
     },
     {

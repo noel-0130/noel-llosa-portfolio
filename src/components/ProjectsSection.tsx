@@ -20,27 +20,51 @@ const projectImages: Record<keyof typeof imageModules, string[]> = {
 };
 
 function PreviewDialog({
-  src,
+  images,
+  index,
+  name,
   alt,
   onClose,
+  onPrev,
+  onNext,
 }: {
-  src: string;
+  images: string[];
+  index: number;
+  name: string;
   alt: string;
   onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const total = images.length;
 
   useEffect(() => {
     const dialog = ref.current;
-    if (!dialog) return;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
   }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (total < 2) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        onPrev();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        onNext();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onPrev, onNext, total]);
 
   return (
     <dialog
       ref={ref}
       className="image-preview-dialog"
-      aria-label="Image preview"
+      aria-label={`${name} image preview`}
       onClose={onClose}
       onCancel={(event) => {
         event.preventDefault();
@@ -64,8 +88,25 @@ function PreviewDialog({
         </button>
       </div>
       <div className="image-preview-body">
-        <img src={src} alt={alt} className="image-preview-img" />
+        {total > 1 && (
+          <button type="button" className="preview-nav prev" aria-label={`Previous ${name} screenshot`} onClick={onPrev}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+        )}
+
+        <img src={images[index]} alt={alt} className="image-preview-img" />
+
+        {total > 1 && (
+          <button type="button" className="preview-nav next" aria-label={`Next ${name} screenshot`} onClick={onNext}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </button>
+        )}
       </div>
+      {total > 1 && <div className="image-preview-count">{index + 1} / {total}</div>}
     </dialog>
   );
 }
@@ -144,7 +185,17 @@ function ProjectVisual({ name, images, alt }: { name: string; images: string[]; 
         </div>
       )}
 
-      {preview && images[index] && <PreviewDialog src={images[index]} alt={currentAlt} onClose={() => setPreview(false)} />}
+      {preview && images[index] && (
+        <PreviewDialog
+          images={images}
+          index={index}
+          name={name}
+          alt={currentAlt}
+          onClose={() => setPreview(false)}
+          onPrev={() => go(index - 1)}
+          onNext={() => go(index + 1)}
+        />
+      )}
     </figure>
   );
 }
