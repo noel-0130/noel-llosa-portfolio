@@ -18,8 +18,12 @@ export function ExperienceSection() {
               </a>
               <span className="dates">{job.dates}</span>
             </div>
-            <h4>{job.title}</h4>
-            <p>{job.summary}</p>
+            <h3 className="job-title">{job.title}</h3>
+            <ul className="job-highlights">
+              {job.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
             <details>
               <summary>
                 <span className="more">View tech stack</span>

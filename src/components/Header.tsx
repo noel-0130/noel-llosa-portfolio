@@ -66,7 +66,6 @@ export function Header() {
           <span className="brand-mark" aria-hidden="true">
             <i />
           </span>
-          {profile.name}
         </a>
         <div className={`links${open ? ' show' : ''}`} id="navlinks">
           {links.map((link) => (

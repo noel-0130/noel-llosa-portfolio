@@ -1,0 +1,221 @@
+/* Shared screen layout for the React app and the standalone portfolio. */
+@media screen {
+  :root {
+    --ink: #101a31;
+    --copy: #47546a;
+    --blue: #244bce;
+    --blue-deep: #1938a7;
+    --line: #dbe3ef;
+    --pale: #edf2ff;
+    --max: 1160px;
+    --gutter: clamp(18px, 4vw, 64px);
+    --round: 22px;
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body { background: #f5f7fb; }
+
+  header {
+    background: #f5f7fbef;
+    border-bottom-color: var(--line);
+  }
+
+  nav { height: 70px; }
+  .brand { font-size: 1.22rem; }
+  .links { gap: clamp(18px, 3.2vw, 42px); font-size: .94rem; }
+  .links a { color: var(--copy); }
+  .btn, .social { border-radius: 12px; }
+
+  .first {
+    --hero-padding: clamp(28px, 6vw, 84px);
+    width: min(var(--max), 100% - 2 * var(--gutter));
+    margin: clamp(16px, 3vw, 40px) auto 0;
+    overflow: hidden;
+    border: 1px solid #233a67;
+    border-radius: clamp(20px, 3vw, 36px);
+    color: #fff;
+    background:
+      radial-gradient(ellipse at 100% 100%, #233f80, transparent 66%),
+      linear-gradient(115deg, #101a30 25%, #14274f);
+  }
+
+  .first::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#a5c4ff18 1px, transparent 1px),
+      linear-gradient(90deg, #a5c4ff18 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: linear-gradient(115deg, transparent 28%, #000 75%);
+  }
+
+  .hero.wrapper {
+    width: auto;
+    padding: clamp(60px, 8vw, 110px) var(--hero-padding);
+  }
+
+  .hero-copy { width: min(100%, 42rem); }
+
+  #silk {
+    width: clamp(630px, 77%, 900px);
+    height: auto;
+    inset: auto -8% -11% auto;
+    opacity: .94;
+    mask-image: linear-gradient(92deg, transparent 24%, #000 56%);
+  }
+
+  .first .status {
+    background: #193d3b;
+    color: #b7f2d3;
+    border: 1px solid #50a78455;
+    font-size: .82rem;
+  }
+
+  #identity {
+    margin: 24px 0 20px;
+    font-size: clamp(3rem, 7vw, 5.8rem);
+    line-height: 1;
+    letter-spacing: -.068em;
+    text-wrap: balance;
+  }
+
+  .hero-role {
+    margin-top: .36em;
+    color: #b9ccff;
+    font-size: .46em;
+    font-weight: 580;
+    letter-spacing: -.035em;
+    line-height: 1.16;
+  }
+
+  .hero-role > span { display: inline; }
+
+  .hero .sub {
+    max-width: 43ch;
+    color: #d8e2f6;
+    font-size: clamp(1rem, 1.55vw, 1.16rem);
+    letter-spacing: 0;
+    line-height: 1.65;
+  }
+
+  .hero .row { gap: 9px; }
+  .hero .btn, .hero .social { min-height: 46px; }
+  .hero .btn { padding-inline: 16px; }
+  .hero .btn.blue { background: #edf2ff; border-color: #edf2ff; color: #122960; }
+  .hero .btn.blue:hover { background: #d8e4ff; border-color: #d8e4ff; }
+  .hero .btn:not(.blue), .hero .social { background: #142746; border-color: #536b98; color: #f4f7ff; }
+  .hero .btn:not(.blue):hover, .hero .social:hover { background: #203b69; border-color: #a4baf0; }
+
+  #experience, #projects { padding-top: clamp(54px, 7vw, 90px); }
+  #experience::before { display: none; }
+  .section-head { margin-bottom: clamp(18px, 3vw, 30px); }
+  .section-head h2, .contact-body h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .section-head::after { background: var(--line); }
+
+  .jobs { align-items: stretch; gap: clamp(14px, 2.2vw, 24px); }
+  .jobs:has(details[open]) { align-items: start; }
+  .job, .project {
+    border: 1px solid var(--line);
+    border-radius: var(--round);
+    background: #fff;
+    box-shadow: 0 8px 24px #18294808;
+  }
+
+  .job { display: flex; flex-direction: column; padding: clamp(18px, 2.4vw, 30px) clamp(18px, 2.4vw, 30px) 0; }
+  .job-head { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .job-head .dates {
+    flex: none;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f5f7fb;
+    color: #435371;
+    font-size: .79rem;
+    letter-spacing: 0;
+  }
+
+  .job .job-title {
+    min-height: 0;
+    margin: 19px 0 9px;
+    font-size: clamp(1.14rem, 2vw, 1.38rem);
+    font-weight: 680;
+    letter-spacing: -.03em;
+    line-height: 1.28;
+  }
+
+  .job-highlights { min-height: 0; padding-bottom: 18px; }
+  .job details { margin-top: auto; }
+  .job summary { padding-block: 14px; }
+  .job summary::after { flex: none; }
+
+  .project {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: clamp(20px, 3.6vw, 48px);
+    margin: 0;
+    padding: clamp(18px, 3.2vw, 40px);
+  }
+
+  .project + .project { margin-top: clamp(14px, 2vw, 24px); }
+  .project-copy { min-width: 0; }
+  .project h3 { margin-bottom: 10px; font-size: clamp(1.8rem, 3vw, 2.55rem); }
+  .project p { max-width: 50ch; font-size: 1rem; }
+  .project p.ownership { color: var(--copy); font-size: .93rem; }
+  .project p.note { font-size: .83rem; }
+  .project-actions { margin-top: 18px; }
+  .project .tools {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .project-visual {
+    min-width: 0;
+    padding: clamp(8px, 1.35vw, 16px);
+    gap: 10px;
+    background: #e8eefb;
+    border: 1px solid #d9e3f7;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  .project-visual .visual-frame { border-radius: 9px; }
+  .project-visual .visual-dot { background: #7584a6; }
+  .project-visual .visual-dot:hover, .project-visual .visual-dot.active { background: var(--blue); }
+  .project-visual > .project-preview { border-radius: 9px; }
+
+  footer { margin-top: clamp(54px, 7vw, 90px); background: #eaf0fb; }
+  .contact-body { gap: 20px; padding-block: clamp(34px, 5vw, 60px); }
+  .contact-body .row { gap: 12px 18px; }
+
+  @media (max-width: 760px) {
+    nav { height: 64px; }
+    .links { gap: 0; }
+    .hero.wrapper { padding: 38px var(--hero-padding) 112px; }
+    #silk {
+      width: clamp(520px, 118%, 720px);
+      right: -27%;
+      bottom: -84px;
+      opacity: .8;
+      mask-image: linear-gradient(142deg, transparent 44%, #000 70%);
+    }
+    #identity { margin-block: 18px 16px; font-size: clamp(2.7rem, 10vw, 4.8rem); }
+    .hero-role { font-size: .54em; }
+    .hero .row { margin-top: 20px; }
+    .hero .social { width: 44px; height: 44px; }
+    .project { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 420px) {
+    .first { --hero-padding: 20px; }
+    .hero .btn { padding-inline: 10px; gap: 6px; font-size: .88rem; }
+    .hero .row { column-gap: 7px; }
+  }
+
+  @media (max-width: 360px) {
+    .brand { font-size: 1.06rem; }
+    nav > .btn { margin-right: 4px; padding-inline: 11px; }
+  }
+}

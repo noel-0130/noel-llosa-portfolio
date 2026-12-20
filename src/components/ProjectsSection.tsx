@@ -1,43 +1,44 @@
-import { useEffect, useRef, useState } from 'react';
-import { projects } from '../data/content';
-import { GitHubIcon } from './Icons';
+import { useEffect, useId, useRef, useState } from 'react';
+import { projects, type Project } from '../data/content';
+import devFlowWorkspaces from '../images/DevFlow/1.png';
+import devFlowProjects from '../images/DevFlow/2.png';
+import devFlowIssueList from '../images/DevFlow/3.png';
+import devFlowBoard from '../images/DevFlow/4.png';
+import devFlowIssueDetail from '../images/DevFlow/5.png';
+import techHubStorefront from '../images/TechHub/1.png';
 import { TechLogo } from './TechLogo';
 
-const imageModules = {
-  techhub: import.meta.glob('../images/TechHub/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' }),
-  devflow: import.meta.glob('../images/DevFlow/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' }),
-} as const;
+type ProjectScreenshot = { src: string; alt: string };
 
-function imagesFor(key: keyof typeof imageModules): string[] {
-  return Object.entries(imageModules[key])
-    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
-    .map(([, value]) => value as string);
-}
-
-const projectImages: Record<keyof typeof imageModules, string[]> = {
-  techhub: imagesFor('techhub'),
-  devflow: imagesFor('devflow'),
+const projectImages: Record<Project['image'], ProjectScreenshot[]> = {
+  techhub: [{ src: techHubStorefront, alt: 'TechHub storefront' }],
+  devflow: [
+    { src: devFlowBoard, alt: 'DevFlow task board with issues grouped by status' },
+    { src: devFlowWorkspaces, alt: 'DevFlow workspace list' },
+    { src: devFlowProjects, alt: 'DevFlow workspace projects and issue progress' },
+    { src: devFlowIssueList, alt: 'DevFlow issue list with search and filters' },
+    { src: devFlowIssueDetail, alt: 'DevFlow issue editor with assignment, status, and notifications' },
+  ],
 };
 
 function PreviewDialog({
-  images,
+  image,
   index,
   name,
-  alt,
+  total,
   onClose,
   onPrev,
   onNext,
 }: {
-  images: string[];
+  image: ProjectScreenshot;
   index: number;
   name: string;
-  alt: string;
+  total: number;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const total = images.length;
 
   useEffect(() => {
     const dialog = ref.current;
@@ -82,7 +83,7 @@ function PreviewDialog({
       }}
     >
       <div className="image-preview-bar">
-        <span className="image-preview-title">{alt}</span>
+        <span className="image-preview-title">{image.alt}</span>
         <button type="button" className="close" aria-label="Close preview" onClick={onClose}>
           ×
         </button>
@@ -96,7 +97,7 @@ function PreviewDialog({
           </button>
         )}
 
-        <img src={images[index]} alt={alt} className="image-preview-img" />
+        <img src={image.src} alt={image.alt} className="image-preview-img" />
 
         {total > 1 && (
           <button type="button" className="preview-nav next" aria-label={`Next ${name} screenshot`} onClick={onNext}>
@@ -111,13 +112,13 @@ function PreviewDialog({
   );
 }
 
-function ProjectVisual({ name, images, alt }: { name: string; images: string[]; alt: string }) {
+function ProjectVisual({ name, images }: { name: string; images: ProjectScreenshot[] }) {
   const [index, setIndex] = useState(0);
   const [hoverSide, setHoverSide] = useState<'left' | 'right' | null>(null);
   const [preview, setPreview] = useState(false);
   const total = images.length;
   const go = (next: number) => setIndex((next + total) % total);
-  const currentAlt = `${alt} (${index + 1} of ${total})`;
+  const currentImage = images[index];
 
   const onMove = (event: React.MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -134,7 +135,7 @@ function ProjectVisual({ name, images, alt }: { name: string; images: string[]; 
           onClick={() => setPreview(true)}
           aria-label={`Open ${name} screenshot preview`}
         >
-          {images[index] ? <img className="project-preview" src={images[index]} alt={currentAlt} loading="lazy" /> : null}
+          <img className="project-preview" src={currentImage.src} alt={currentImage.alt} loading="lazy" />
           <span className="preview-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="7" />
@@ -172,9 +173,9 @@ function ProjectVisual({ name, images, alt }: { name: string; images: string[]; 
 
       {total > 1 && (
         <div className="visual-dots" aria-label={`${name} screenshots`}>
-          {images.map((_, dotIndex) => (
+          {images.map((image, dotIndex) => (
             <button
-              key={dotIndex}
+              key={image.src}
               type="button"
               className={`visual-dot${dotIndex === index ? ' active' : ''}`}
               aria-label={`Show ${name} screenshot ${dotIndex + 1}`}
@@ -185,12 +186,12 @@ function ProjectVisual({ name, images, alt }: { name: string; images: string[]; 
         </div>
       )}
 
-      {preview && images[index] && (
+      {preview && (
         <PreviewDialog
-          images={images}
+          image={currentImage}
           index={index}
           name={name}
-          alt={currentAlt}
+          total={total}
           onClose={() => setPreview(false)}
           onPrev={() => go(index - 1)}
           onNext={() => go(index + 1)}
@@ -200,24 +201,50 @@ function ProjectVisual({ name, images, alt }: { name: string; images: string[]; 
   );
 }
 
+function ProjectDemo({ name, src }: { name: string; src: string }) {
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  function openDemo() {
+    dialogRef.current?.showModal();
+    void videoRef.current?.play().catch(() => {
+      // Native controls let visitors start playback if the browser blocks it.
+    });
+  }
+
+  return (
+    <>
+      <button type="button" className="btn blue" aria-haspopup="dialog" onClick={openDemo}>
+        Watch demo
+      </button>
+      <dialog ref={dialogRef} className="demo-dialog image-preview-dialog" aria-labelledby={titleId} onClose={() => videoRef.current?.pause()}>
+        <div className="image-preview-bar">
+          <strong className="image-preview-title" id={titleId}>{name} demo</strong>
+          <button type="button" className="close" aria-label="Close demo" onClick={() => dialogRef.current?.close()}>
+            ×
+          </button>
+        </div>
+        <video ref={videoRef} src={src} aria-label={`${name} demo video`} controls playsInline preload="none" />
+      </dialog>
+    </>
+  );
+}
+
 export function ProjectsSection() {
   return (
     <section id="projects" className="wrapper" aria-labelledby="projectshead">
       <div className="section-head">
         <h2 id="projectshead">Personal projects</h2>
       </div>
-      {projects.map((project, index) => (
-        <article className={`project${index % 2 === 1 ? ' alt' : ''}`} key={project.name}>
-          <ProjectVisual name={project.name} images={projectImages[project.image]} alt={project.imageAlt} />
-          <div>
+      {projects.map((project) => (
+        <article className="project" key={project.name}>
+          <div className="project-copy">
             <h3>{project.name}</h3>
-            <div className="tools">
-              {project.tech.map((tech) => (
-                <TechLogo key={`${project.name}-${tech.id}`} tech={tech} />
-              ))}
-            </div>
             <p>{project.description}</p>
+            {project.ownership && <p className="ownership">{project.ownership}</p>}
             <div className="project-actions">
+              {project.demoVideo && <ProjectDemo name={project.name} src={project.demoVideo} />}
               {project.actions.map((action) => (
                 <a
                   key={action.label}
@@ -226,13 +253,18 @@ export function ProjectsSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {action.kind === 'github' ? <GitHubIcon /> : null}
                   {action.label}
                 </a>
               ))}
             </div>
             {project.note ? <p className="note">{project.note}</p> : null}
+            <div className="tools" role="group" aria-label={`${project.name} tech stack`}>
+              {project.tech.map((tech) => (
+                <TechLogo key={`${project.name}-${tech.id}`} tech={tech} />
+              ))}
+            </div>
           </div>
+          <ProjectVisual name={project.name} images={projectImages[project.image]} />
         </article>
       ))}
     </section>

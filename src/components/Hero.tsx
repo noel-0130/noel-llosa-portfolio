@@ -128,8 +128,12 @@ export function Hero({ onOpenResume }: HeroProps) {
         <div className="hero-copy">
           <div className="status">{profile.status}</div>
           <h1 id="identity">
-            {profile.name}
-            <span>{profile.title}</span>
+            {profile.name}{' '}
+            <span className="hero-role">
+              {profile.titleLines.map((line) => (
+                <span key={line}>{line}{' '}</span>
+              ))}
+            </span>
           </h1>
           <p className="sub">{profile.intro}</p>
           <div className="row">

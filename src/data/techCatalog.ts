@@ -43,6 +43,15 @@ export const TECH = {
   nestjs: { id: 'nestjs', name: 'NestJS', icon: icon('nestjs.svg'), url: 'https://nestjs.com/' },
   typescript: { id: 'typescript', name: 'TypeScript', icon: icon('typescript.svg'), url: 'https://www.typescriptlang.org/' },
   delphi: { id: 'delphi', name: 'Delphi', icon: icon('delphi.svg'), url: 'https://www.embarcadero.com/products/delphi' },
+  vite: { id: 'vite', name: 'Vite', icon: icon('vite.svg'), url: 'https://vite.dev/' },
+  reactRouter: { id: 'react-router', name: 'React Router', icon: icon('reactrouter.svg'), url: 'https://reactrouter.com/' },
+  vitest: { id: 'vitest', name: 'Vitest', icon: icon('vitest.svg'), url: 'https://vitest.dev/' },
+  prisma: { id: 'prisma', name: 'Prisma', icon: icon('prisma.svg'), url: 'https://www.prisma.io/' },
+  socketIo: { id: 'socket-io', name: 'Socket.IO', icon: icon('socketdotio.svg'), url: 'https://socket.io/' },
+  tiptap: { id: 'tiptap', name: 'Tiptap', icon: icon('tiptap.png'), url: 'https://tiptap.dev/' },
+  jest: { id: 'jest', name: 'Jest', icon: icon('jest.svg'), url: 'https://jestjs.io/' },
+  playwright: { id: 'playwright', name: 'Playwright', icon: icon('playwright.svg'), url: 'https://playwright.dev/' },
+  dockerCompose: { id: 'docker-compose', name: 'Docker Compose', icon: icon('docker.svg'), url: 'https://docs.docker.com/compose/' },
 } satisfies Record<string, TechItem>;
 
 export type TechKey = keyof typeof TECH;

@@ -15,7 +15,7 @@ export type Job = {
   logoAlt: string;
   dates: string;
   title: string;
-  summary: string;
+  highlights: string[];
   stack: TechGroup[];
 };
 
@@ -28,8 +28,10 @@ export const jobs: Job[] = [
     logoAlt: 'Accenture logo',
     dates: 'Nov 2025 – Aug 2026',
     title: 'Custom Software Engineer Senior Analyst',
-    summary:
-      'I customized features in a multi-tenant Ruby on Rails application to meet different client needs. I also fixed bugs, wrote RSpec tests, and participated in code reviews.',
+    highlights: [
+      'Customized features in a multi-tenant Ruby on Rails application to meet different client requirements.',
+      'Fixed application bugs, wrote RSpec tests, and participated in code reviews.',
+    ],
     stack: [
       { label: 'Languages', items: [TECH.ruby, TECH.javascript, TECH.typescript] },
       { label: 'Frontend', items: [TECH.html, TECH.css, TECH.react, TECH.nextjs, TECH.haml] },
@@ -40,7 +42,7 @@ export const jobs: Job[] = [
       { label: 'Cloud & containers', items: [TECH.aws, TECH.docker] },
       { label: 'CI/CD automation', items: [TECH.buildkite] },
       { label: 'Deployment & monitoring', items: [TECH.rollbar] },
-      { label: 'Automated testing', items: [TECH.rspec] },
+      { label: 'Automated testing', items: [TECH.rspec, TECH.playwright] },
       { label: 'Version control', items: [TECH.github] },
       { label: 'Development & review', items: [TECH.claudeCode, TECH.coderabbit] },
       { label: 'Planning & documentation', items: [TECH.jira, TECH.confluence] },
@@ -54,8 +56,10 @@ export const jobs: Job[] = [
     logoAlt: 'JeonSoft logo',
     dates: 'Mar 2021 – Sep 2025',
     title: 'Software Developer',
-    summary:
-      'I built and maintained payroll, timekeeping, and employee self-service features based on client requirements. I also led a team.',
+    highlights: [
+      'Built and maintained payroll, timekeeping, and employee self-service features for client workflows.',
+      'Led a team of three developers, assigned tasks, and tracked progress through daily standups.',
+    ],
     stack: [
       { label: 'Languages', items: [TECH.ruby, TECH.delphi] },
       { label: 'Frontend', items: [TECH.html, TECH.css, TECH.javascript] },
@@ -72,11 +76,12 @@ export const jobs: Job[] = [
 export type Project = {
   name: string;
   description: string;
+  ownership?: string;
   note?: string;
-  imageAlt: string;
+  demoVideo?: string;
   image: 'techhub' | 'devflow';
   tech: TechItem[];
-  actions: { label: string; href: string; kind: 'primary' | 'secondary' | 'github' }[];
+  actions: { label: string; href: string; kind: 'primary' | 'secondary' }[];
 };
 
 export const projects: Project[] = [
@@ -84,9 +89,18 @@ export const projects: Project[] = [
     name: 'TechHub',
     description:
       'An online shop for laptops and PC components. Customers can browse products, manage their cart, check out, and track past orders.',
-    imageAlt: 'Illustrative TechHub storefront preview',
+    ownership: 'I built TechHub end to end as a solo developer, with AI assistance, using React, Ruby on Rails, and PostgreSQL.',
     image: 'techhub',
-    tech: [TECH.rails, { ...TECH.react, name: 'React' }, TECH.postgresql],
+    tech: [
+      { ...TECH.react, name: 'React' },
+      TECH.vite,
+      TECH.tailwind,
+      TECH.reactRouter,
+      TECH.rails,
+      TECH.postgresql,
+      TECH.rspec,
+      TECH.vitest,
+    ],
     actions: [
       { label: 'Live demo', href: 'https://noel-llosa.vercel.app/', kind: 'primary' },
       { label: 'Frontend code', href: 'https://github.com/noel-0130/e-commerce-frontend', kind: 'secondary' },
@@ -97,22 +111,37 @@ export const projects: Project[] = [
     name: 'DevFlow',
     description:
       'An issue tracker for software teams to organize work, assign tasks, and follow progress on a shared board.',
-    note: 'Sign in or create an account to explore the app.',
-    imageAlt: 'Illustrative DevFlow board with sample tasks',
+    ownership: 'I built DevFlow end to end as a solo developer, with AI assistance, using Next.js, NestJS, and PostgreSQL.',
+    note: 'Watch the walkthrough without an account. Sign in to try the live app.',
+    demoVideo: `${import.meta.env.BASE_URL}screenshots/DevFlow-Demo-389d40c.webm`,
     image: 'devflow',
-    tech: [TECH.nextjs, TECH.nestjs, TECH.typescript],
+    tech: [
+      TECH.nextjs,
+      { ...TECH.react, name: 'React' },
+      TECH.typescript,
+      TECH.tailwind,
+      TECH.nodejs,
+      TECH.nestjs,
+      TECH.postgresql,
+      TECH.prisma,
+      TECH.socketIo,
+      TECH.tiptap,
+      TECH.jest,
+      TECH.playwright,
+      TECH.dockerCompose,
+    ],
     actions: [
-      { label: 'Open app', href: 'https://devflow-web-lyart.vercel.app/', kind: 'primary' },
-      { label: 'GitHub', href: 'https://github.com/noel-0130/noel-flow', kind: 'github' },
+      { label: 'Open app', href: 'https://devflow-web-lyart.vercel.app/', kind: 'secondary' },
+      { label: 'View source', href: 'https://github.com/noel-0130/noel-flow', kind: 'secondary' },
     ],
   },
 ];
 
 export const profile = {
   name: 'Noel Llosa',
-  title: 'Software Developer',
+  titleLines: ['Backend &', 'Full-Stack Developer'],
   status: 'Open to work',
-  intro: '5 years building business applications, from payroll systems to multi-tenant web apps.',
+  intro: 'I have 5 years of experience building business software, from payroll and timekeeping systems to multi-tenant web apps. I focus on backend development with Ruby on Rails.',
   email: 'noelllosa1998@gmail.com',
   github: 'https://github.com/noel-0130',
   linkedin: 'https://www.linkedin.com/in/noel-llosa-246563384/',
