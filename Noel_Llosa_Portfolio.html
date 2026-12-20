@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Noel Llosa, software developer. Five years building business applications. Explore my work at Accenture and Jeonsoft, and my personal projects TechHub and DevFlow.">
+<title>Noel Llosa — Software Developer</title>
+<style>
+:root{--ink:#090f25;--copy:#3b465c;--blue:#154bf6;--blue-deep:#1237ce;--line:#dce3f1;--pale:#f1f5ff;--sheet:#fff;--gutter:clamp(24px,6.9vw,126px);--max:1200px;--round:22px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body,h1,h2,h3,h4,p,ul,li,dl,dd,figure{margin:0}
+body{font-size:1rem;line-height:1.52;letter-spacing:-.014em;background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{line-height:1.08;letter-spacing:-.052em}
+button,summary,a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3471f8;outline-offset:5px;border-radius:8px}
+::selection{background:#c7d9ff}
+.wrapper{margin-inline:auto;width:min(var(--max),100% - 2 * var(--gutter))}
+header{position:sticky;z-index:9;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom:1px solid #162c5f0d}
+nav,.brand,.links,.row,.btn,.social,.status,.socials,.inline,.company,.section-head,.job-head,.project-actions,.legend{display:flex;align-items:center}
+nav{height:80px;justify-content:space-between;position:relative}
+.brand{gap:11px;font-weight:750;font-size:1.35rem;letter-spacing:-.055em}
+.brand-mark{position:relative;width:32px;height:26px;transform:skew(-17deg);display:block;margin:0 4px}
+.brand-mark:before,.brand-mark:after,.brand-mark i{content:"";position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(#679bff,#1448ff 78%);border-radius:2px 3px}
+.brand-mark:before{left:0}.brand-mark:after{right:0}.brand-mark i{left:11.5px;width:9px;transform:skew(41deg);background:linear-gradient(135deg,#001993 10%,#376aff 80%)}
+.links{gap:clamp(22px,3.2vw,48px);font-size:1rem;font-weight:500;position:absolute;left:50%;transform:translateX(-50%)}
+.links a{position:relative;padding:10px 0}
+.links a:after{content:"";position:absolute;height:2px;inset:auto 0 3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .23s ease}
+.links a:hover:after,.links a[aria-current]:after{transform:scaleX(1)}
+.links a:hover,.links a[aria-current]{color:var(--blue)}
+.btn,.social{justify-content:center;min-height:46px;padding:0 21px;gap:10px;border-radius:99px;font-weight:600;font-size:.955rem;border:1px solid var(--line);transition:background .2s,border-color .2s,transform .2s,color .2s;white-space:nowrap;background:#fff}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.blue{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 5px 16px #154bf620}
+.icon{width:19px;height:19px;display:inline-block;flex:none;vertical-align:middle}
+.social{width:47px;height:47px;padding:0;font-size:1rem}
+.social .icon{width:21px;height:21px}
+.btn:hover,.social:hover{border-color:#b2c5ff;color:var(--blue);background:var(--pale);transform:translateY(-2px)}
+.blue:hover,.dark:hover{background:var(--blue-deep);color:white;border-color:var(--blue-deep)}
+.menu{display:none}
+main{overflow:clip}
+.first{position:relative;isolation:isolate}
+.hero{position:relative;padding-block:clamp(65px,6.2vw,98px) clamp(74px,7vw,110px)}
+.hero-copy{position:relative;z-index:1;width:max-content;max-width:100%;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.status{width:fit-content;gap:10px;background:#edf8f3;color:#17684d;padding:6px 13px;border-radius:50px;line-height:1.45;font-size:.9rem;font-weight:600}
+.status:before{content:"";height:8px;width:8px;background:#15a271;border-radius:50%;box-shadow:0 0 0 3px #12a97417}
+h1{font-size:clamp(3.25rem,5.56vw,5.25rem);letter-spacing:-.068em;margin:22px 0 19px;line-height:1.025;font-weight:700}
+h1 span{display:block;color:var(--blue)}
+.sub{font-size:clamp(1.1rem,1.39vw,1.31rem);line-height:1.5;max-width:26em;letter-spacing:-.022em;color:var(--copy);text-wrap:pretty}
+.row{gap:12px;flex-wrap:wrap}
+.hero .row{margin-top:28px}
+.hero .btn{min-height:49px;padding-inline:23px}
+#silk{position:absolute;top:-5px;left:calc(50% - min(24vw,340px));width:min(79vw,1150px);z-index:-1;aspect-ratio:1100/640;pointer-events:none;transform:translateY(var(--shift,0px));will-change:transform}
+.section-head{justify-content:space-between;gap:22px;margin-bottom:30px}
+h2{font-size:clamp(2.25rem,3.4vw,3.2rem);letter-spacing:-.055em}
+.section-head:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#cad4e8,transparent)}
+#experience{position:relative}
+#experience:before{content:"";background:radial-gradient(ellipse,#dce9ff85,transparent 68%);position:absolute;inset:-90px -38% -180px;z-index:-2}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.job{padding:clamp(22px,2.2vw,34px) clamp(22px,2.35vw,36px) 0;background:#fffe;border-radius:var(--round);border:1px solid #dbe2f1;box-shadow:0 15px 40px -18px #203e9522,0 2px 4px #2f458008}
+.company{gap:13px}
+.company h3{font-size:clamp(1.4rem,1.85vw,1.8rem);letter-spacing:-.045em}
+.company-mark{display:grid;place-items:center;background:#f5eeff;width:46px;height:46px;border-radius:13px;flex:none}
+.company-mark.ac:before{content:"";width:21px;height:20px;background:#9800ee;clip-path:polygon(0 0,100% 36%,100% 64%,0 100%,0 70%,63% 50%,0 30%)}
+.company-mark.je{background:#eaf2ff;display:flex;justify-content:center;gap:3px}
+.je:before,.je:after{content:"";width:8px;height:20px;background:#1248f7;transform:skew(-28deg);border-radius:2px}
+.je:after{background:#6c9afc}
+.job-head{justify-content:space-between;gap:10px}
+.dates{font-size:.89rem;color:#55627b;letter-spacing:-.012em;line-height:1.3;font-variant-numeric:tabular-nums}
+.job h4{font-size:1.11rem;letter-spacing:-.022em;line-height:1.38;margin:21px 0 8px;font-weight:600}
+.job p,.project p{color:var(--copy);line-height:1.58;text-wrap:pretty}
+.job p{min-height:4.74em}
+details{margin-top:20px;border-top:1px solid var(--line)}
+summary{list-style:none;padding-block:18px;font-weight:600;color:#1748e6;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:#09268a}
+summary:after{content:"";display:block;width:26px;height:26px;background:linear-gradient(currentColor,currentColor) center / 12px 1.7px no-repeat,linear-gradient(currentColor,currentColor) center / 1.7px 12px no-repeat,#eff4ff;border-radius:50%;transition:transform .2s}
+details[open] summary:after{background:linear-gradient(currentColor,currentColor) center / 12px 1.7px no-repeat,#eff4ff;transform:rotate(180deg)}
+details[open] .more,details:not([open]) .less{display:none}
+.stack{padding:0 0 22px}
+.stack>div{display:grid;grid-template-columns:39% 1fr;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid #e9edf7}
+.stack dt{font-size:.92rem;color:#424f68;font-weight:500}
+dd,.tools{display:flex;flex-wrap:wrap;gap:6px}
+details[open] dl{animation:enter .23s ease-out}
+@keyframes enter{from{opacity:.2;transform:translateY(-5px)}to{opacity:1;transform:none}}
+
+#projects{padding:clamp(68px,7.5vw,108px) 0 0}
+.project{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:clamp(34px,5.7vw,80px);margin-bottom:54px}
+.project.alt{grid-template-columns:1fr 1.24fr}
+.alt .visual{order:2}
+.project h3{font-size:clamp(1.8rem,2.6vw,2.4rem);margin:0 0 12px}
+.tools{margin-bottom:15px;gap:7px 13px;flex-wrap:wrap;color:#1446d7;font-weight:600;font-size:.96rem}
+.project p{max-width:46ch;font-size:1.04rem}
+.project p.note{margin-top:10px;color:#515e74;font-size:.9rem}
+.project-actions{gap:14px 17px;margin-top:22px;flex-wrap:wrap}
+.project-actions .btn{min-height:43px;padding-inline:18px}
+.code{font-weight:600;font-size:.9375rem;border-bottom:1px solid #bec7dd;padding:4px 0}
+.code:hover{border-color:var(--blue);color:var(--blue)}
+.visual{position:relative;overflow:hidden;aspect-ratio:1.68;background:radial-gradient(ellipse at 17% 20%,#e9f0ff,#b2c9ff);border-radius:var(--round);display:grid;place-items:center;container-type:inline-size}
+.alt .visual{background:radial-gradient(ellipse at 70% 5%,#3864fc,#102685)}
+.visual:before{position:absolute;content:"";width:110%;height:76%;border:1px solid #ffffff55;border-radius:100%;transform:rotate(-23deg)}
+.visual:after{position:absolute;content:"";width:140%;height:115%;border:1px solid #ffffff55;border-radius:100%;transform:rotate(-23deg)}
+.visual>*{z-index:1}
+.mock{width:86%;height:81%;position:relative;border-radius:1.7cqw;overflow:hidden;box-shadow:0 2cqw 4cqw -1cqw #0b1a5859;background:white;font-size:1.7cqw;letter-spacing:-.02em}
+.mock-top{height:18%;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;font-weight:600}
+.mock-top b{font-size:2.7cqw;letter-spacing:-.05em}
+.mock-top b em{color:var(--blue);font-style:normal}
+.mock-top span{font-size:1.55cqw;letter-spacing:0;word-spacing:2.1cqw}
+.mock-top .icon{width:2.6cqw;height:2.6cqw}
+.store{height:82%;background:linear-gradient(128deg,#142039,#050a19);color:#fff;display:flex;align-items:center;padding:0 4cqw;gap:3cqw;position:relative}
+.store:after{content:"";width:70%;height:140%;position:absolute;right:-11%;background:radial-gradient(ellipse,#1746fa99 0%,transparent 62%);pointer-events:none}
+.store-copy{position:relative;z-index:2;display:grid;justify-items:start;gap:2.6cqw}
+.store-copy b{font-size:4.35cqw;line-height:1.05;letter-spacing:-.055em}
+.store-copy span{display:inline-flex;background:#2c5cff;color:white;font-size:1.65cqw;padding:1.05cqw 1.9cqw;line-height:1.2;font-weight:600;border-radius:.6cqw}
+.laptop{width:36cqw;height:22.5cqw;z-index:1;background:#030819;border:.35cqw solid #c7cfdd;padding:.85cqw;border-radius:1.2cqw;position:absolute;right:4cqw;bottom:8.5cqw;transform:perspective(95cqw) rotateY(-23deg) rotateX(4deg) rotateZ(-4deg);box-shadow:1.2cqw 3cqw 2cqw -1cqw #0009}
+.laptop:after{content:"";position:absolute;top:100%;height:1.45cqw;width:120%;left:-12%;background:linear-gradient(#eaefff 8%,#a3b5c3 52%,#4f6274);border-radius:0 0 2cqw 2cqw;box-shadow:0 1cqw 1.8cqw #020824}
+.laptop canvas{background:linear-gradient(135deg,#10183e,#040817);width:100%;height:100%;border-radius:.4cqw}
+.board{display:grid;grid-template-columns:22% 1fr;background:#f3f6fb}
+.board aside{background:#0e172d;color:#bbc5dd;padding:2.8cqw 1.5cqw;display:flex;flex-direction:column;gap:1.4cqw}
+.board aside b{color:white;letter-spacing:-.03em;font-size:2.4cqw;margin:0 0 2.4cqw 1cqw}
+.board aside span{padding:.8cqw 1.15cqw;font-size:1.66cqw}
+.board aside span.active{background:#30436a;color:white;border-radius:.65cqw}
+.tasks{padding:3cqw;overflow:hidden}
+.tasks .mock-top{padding:0;background:none;margin-bottom:2.5cqw;height:auto}
+.tasks .mock-top span{padding:.8cqw 1.6cqw;color:white;background:#2857ee;border-radius:.7cqw;word-spacing:0}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.column{display:flex;gap:1.5cqw;flex-direction:column}
+.column b:before{content:"";display:inline-block;width:1.1cqw;height:1.1cqw;border-radius:50%;background:var(--state,#8394ac);margin-right:.8cqw}
+.column div{background:white;border:1px solid #e3e7f1;border-radius:1cqw;padding:1.6cqw;font-size:1.67cqw;line-height:1.32;font-weight:600;min-height:12cqw;box-shadow:0 .45cqw 1cqw #00000007}
+.column div:after{content:"";display:block;width:6cqw;height:1cqw;background:var(--state,#8a9ebf);opacity:.48;border-radius:1cqw;margin-top:2.5cqw}
+footer{margin-top:76px;background:#f3f6ff;border-top:1px solid var(--line)}
+.contact-body{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:55px}
+.contact-body h2{margin-bottom:10px}
+.contact-body p{color:var(--copy);font-size:1.07rem}
+.contact-body .row{gap:20px}
+.contact-body .row a{display:flex;align-items:center;gap:8px}
+dialog{color:var(--ink);width:min(720px,92vw);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;border:0;border-radius:20px;padding:0;box-shadow:0 25px 95px #0d17453b}
+dialog::backdrop{background:#10162c8a;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.toolbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;padding:14px 24px;border-bottom:1px solid var(--line);background:white;z-index:2}
+.toolbar button{font-size:.9rem;min-height:38px}
+.toolbar .close{font-size:1.65rem;width:44px}
+.cv{padding:clamp(20px,5vw,45px)}
+.cv h2{font-size:2.5rem}
+.cv .headline{color:#1448da;font-size:1.18rem;font-weight:600;margin:4px 0 13px}
+.cv address{display:flex;flex-wrap:wrap;gap:6px 18px;font-style:normal}
+.cv address a{text-decoration:underline;text-underline-offset:4px;font-size:.96rem}
+.cv h3{font-size:1.3rem;padding-bottom:7px;border-bottom:1px solid var(--line);margin:26px 0 14px}
+.cv h4{font-size:1.05rem;line-height:1.4;margin-bottom:4px;letter-spacing:-.015em}
+.cv ul{padding-left:20px;margin:8px 0 22px}.cv p,.cv li{color:var(--copy);margin-bottom:5px}
+@media(min-width:1650px){#silk{left:calc(50% - 370px);width:calc(50% + 390px);height:680px}}
+@media(max-width:1150px){.job-head{align-items:start;flex-direction:column;gap:15px}.job h4{margin-top:12px}.job p{min-height:6.32em}.hero .sub{max-width:23em}#silk{width:89vw;left:21%;top:4%}.stack>div{grid-template-columns:1fr}.contact-body{align-items:start;flex-direction:column}}
+@media(max-width:960px){:root{--gutter:5vw}.hero{padding-block:60px 65px}.hero .sub{max-width:21em}#silk{width:92vw;left:19%;top:6%}.project{gap:28px}.jobs{gap:16px}.job h4{min-height:2.76em}.job p{min-height:7.9em}.project .btn{min-height:40px;padding-inline:16px}.project-actions{gap:9px 14px}.project,.project.alt{grid-template-columns:1fr 1fr}.links{gap:18px}}
+@media(max-width:760px){
+:root{--gutter:clamp(21px,6vw,36px);--round:18px}
+html{scroll-padding-top:82px}nav{height:66px}.menu{display:grid;place-content:center;width:43px;height:44px;margin-right:-8px;gap:6px}
+.menu i{display:block;width:24px;height:2px;background:var(--ink);transition:transform .2s}
+.menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}.menu[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+nav>.btn{margin-left:auto;min-height:39px;padding:0 14px;font-size:.9rem;margin-right:12px;gap:7px}
+nav>.btn .icon{width:16px;height:16px}.brand{font-size:1.16rem;gap:7px}.brand-mark{scale:.82;transform-origin:center}
+.links{display:none;top:100%;left:calc(-1 * var(--gutter));transform:none;flex-direction:column;align-items:stretch;padding:10px var(--gutter) 22px;gap:0;width:100vw;background:white;box-shadow:0 24px 30px #0b277619}
+.links.show{display:flex}.links a{padding-block:15px}.links a:after{height:1px}
+.hero{padding:46px 0 clamp(125px,32vw,185px)}
+h1{font-size:clamp(2rem,9.05vw,4.1rem);margin:18px 0 15px;letter-spacing:-.063em;line-height:1.07}
+.hero .sub{max-width:25em;font-size:1.07rem}
+#silk{width:clamp(500px,121vw,760px);left:auto;right:-22%;top:clamp(188px,45vw,237px);mask-image:linear-gradient(154deg,transparent 38%,black 61%)}
+.hero .row{margin-top:21px;gap:10px}.hero .btn{padding-inline:18px;min-height:46px}
+.social{width:45px;height:45px;min-height:45px}
+.jobs,.project,.project.alt{grid-template-columns:1fr}
+.job-head{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+.job h4,.job p{min-height:0}.job h4{margin-top:17px}
+.stack>div{grid-template-columns:38% 1fr}
+.section-head{margin-bottom:22px}h2{font-size:2.1rem}
+.project{gap:21px;margin-bottom:42px}
+.project p{max-width:unset}.alt .visual{order:0}
+.tools{margin-bottom:10px}.project-actions{margin-top:15px}
+.contact-body{padding-block:40px;gap:20px}.contact-body .row{gap:18px 23px}
+footer{margin-top:52px}
+}
+@media(max-width:530px){.job-head{flex-direction:column;align-items:start}.company-mark{width:39px;height:39px;border-radius:11px}.job h4{margin-top:12px}.stack>div{grid-template-columns:1fr}.hero .sub{max-width:19em}#silk{right:-27%;top:207px}.contact-body .row .btn{width:100%}}
+@media(max-width:380px){nav>.btn .icon{display:none}.hero .btn{font-size:.89rem;padding:0 13px}.job{padding-inline:18px}#silk{right:-38%}.project-actions{gap:13px}.project-actions .btn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#silk{transform:none}}
+@media print{
+@page{size:auto;margin:15mm}
+body{font-size:10.5pt;line-height:1.4}
+body:has(dialog[open]){overflow:visible}body:has(dialog[open])>:not(dialog){display:none}
+dialog[open]{display:block!important;position:static;overflow:visible;width:auto;max-width:none;max-height:none;height:auto;box-shadow:none;border:0;margin:0}
+dialog::backdrop{background:none}.toolbar,header,.menu,#silk,.hero .row,.visual,footer{display:none}
+.cv{padding:0}.cv address a{font-size:9pt}.cv h3{margin-top:16px}.cv h4{font-size:11pt}.cv ul{margin:5px 0 12px}
+}
+@media(max-width:360px){.contact-body .btn{font-size:.88rem;padding-inline:11px}.hero .sub{font-size:1rem}.hero .row{gap:8px}.hero{padding-bottom:136px}}
+@media print{.cv address a[href*="github"]:after,.cv address a[href*="linkedin"]:after{content:" (" attr(href) ")";font-size:8pt}.cv address{gap:4px 14px}.cv address a{font-size:8.5pt}}
+/* Logo grid and accessible technology details */
+.stack > div {
+  align-items: center;
+}
+.stack dd, .project .tools {
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.tech-entry {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: normal;
+}
+.tech-entry:has([aria-expanded=true]) { z-index: 3; }
+.tech-trigger {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e2e8f4;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 4px #19295508;
+  outline-offset: 2px;
+  scroll-margin-block: 100px;
+  -webkit-tap-highlight-color: transparent;
+}
+.tech-mark {
+  display: block;
+  width: 27px;
+  height: 27px;
+  pointer-events: none;
+}
+.tech-trigger[aria-expanded=true] {
+  border-color: #90b0ff;
+  background: #f6f9ff;
+  box-shadow: 0 4px 12px #154bf61a;
+}
+.tech-trigger[aria-expanded=true] .tech-mark {transform: translateY(-1px) scale(1.06)}
+.tech-pop {
+  display:block;
+  position:absolute;
+  bottom:100%;
+  width:max-content;
+  max-width:min(255px, calc(100vw - 32px));
+  left:0;
+  padding-bottom:10px;
+  z-index:4;
+}
+.tech-pop[hidden] {display:none}
+.tech-pop.below {top:100%; bottom:auto; padding:10px 0 0}
+.tech-pop::before {
+  content:'';
+  position:absolute;
+  left:clamp(16px, var(--tip, 50%), 100% - 16px);
+  bottom:6px;
+  width:10px;
+  height:10px;
+  background:#0c1732;
+  transform:translateX(-50%) rotate(45deg);
+  pointer-events:none;
+}
+.tech-pop.below::before {bottom:auto; top:6px}
+.tech-info {
+  display:grid;
+  justify-items:start;
+  gap:3px;
+  padding:12px 15px;
+  border-radius:13px;
+  background:#0c1732;
+  color:#d6e1fa;
+  font-size:.84rem;
+  line-height:1.4;
+  font-weight:500;
+  text-align:left;
+  overflow-wrap:anywhere;
+  box-shadow:0 9px 26px #07183933, 0 2px 6px #0718391a;
+}
+.tech-info strong {font-size:.94rem;color:#fff;font-weight:650;letter-spacing:-.013em}
+.tech-domain {display:flex;align-items:center;gap:5px;color:#a9caff;text-decoration:underline;text-underline-offset:3px}
+.tech-domain svg {flex:none}
+.tech-info:hover .tech-domain,.tech-info:focus-visible .tech-domain {color:white}
+.tech-info:focus-visible {outline:3px solid #3471f8; outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .tech-trigger,.tech-mark {transition:background-color .16s,box-shadow .16s,border-color .16s,transform .16s}
+  .tech-info {animation:tech-fade .14s ease-out}
+  @keyframes tech-fade {from {opacity:0} to {opacity:1}}
+}
+@media print {
+  .tech-pop,.tech-trigger {display:none !important}
+  .tech-entry::after {content:attr(data-name);font-size:10pt}
+}
+
+</style></head>
+<body id="top">
+<header><nav class="wrapper" aria-label="Main">
+<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span>Noel Llosa</a>
+<div class="links" id="navlinks"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+<a href="mailto:noelllosa1998@gmail.com" class="btn dark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email me</a>
+<button class="menu" type="button" aria-controls="navlinks" aria-expanded="false" aria-label="Open menu"><i></i><i></i></button>
+</nav></header>
+<main><div class="first">
+<canvas id="silk" width="2200" height="1280" aria-hidden="true"></canvas>
+<section class="hero wrapper" aria-labelledby="identity">
+<div class="hero-copy"><div class="status">Open to work</div>
+<h1 id="identity">Noel Llosa<span>Software Developer</span></h1>
+<p class="sub">5 years building business applications, from payroll systems to multi-tenant web apps.</p>
+<div class="row"><button class="btn blue" id="resumeButton" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h6"/></svg>View résumé</button>
+<a class="social" href="https://github.com/noel-0130" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.17c-3.2.71-3.88-1.35-3.88-1.35-.53-1.36-1.28-1.71-1.28-1.71-1.05-.71.08-.7.08-.7 1.15.08 1.77 1.2 1.77 1.2 1.02 1.75 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.28-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.28-.51-1.45.12-3.04 0 0 .96-.31 3.16 1.18a11.4 11.4 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.76.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+<a class="social" href="https://www.linkedin.com/in/noel-llosa-246563384/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9h3.1v10H5ZM6.56 4.05a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9h3v1.37A3.3 3.3 0 0 1 16.06 8.7C19.21 8.7 20 10.65 20 13.5V19h-3.15v-4.88c0-1.23-.02-2.6-1.61-2.6-1.68 0-2.1 1.28-2.1 2.64V19H10Z"/></svg></a>
+</div></div></section>
+<section id="experience" class="wrapper" aria-labelledby="workhead">
+<div class="section-head"><h2 id="workhead">Work experience</h2></div>
+<div class="jobs">
+<article class="job">
+<div class="job-head"><div class="company"><span class="company-mark ac" aria-hidden="true"></span><h3>Accenture</h3></div><span class="dates">Nov 2025 – Aug 2026</span></div>
+<h4>Custom Software Engineer Senior Analyst</h4>
+<p>I adapted a multi-tenant Rails app to different clients’ needs, fixed bugs, wrote RSpec tests, and reviewed code.</p>
+<details><summary><span class="more">View tech stack</span><span class="less">Hide tech stack</span></summary>
+<dl class="stack"><div><dt>Languages</dt><dd><span class="tech-entry" data-name="Ruby"><button type="button" aria-label="Ruby" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-ruby"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#a90118" d="M1 22 7 10 20 2 28 2 31 8 27 27 7 30Z"></path><path fill="#ea1722" d="M1 22 7 10 20 2 27 3 23 17 9 24Z"></path><path fill="#ff7572" d="M1 22 7 10 15 9 9 20Z"></path><path fill="#ff4b43" d="M7 10 20 2 27 3 15 9Z"></path><path fill="#ce0618" d="m9 20 6-11 12-6-7 12Z"></path><path fill="#ff302e" d="M9 20 20 15 27 27Z"></path><path fill="#810613" d="m7 30 2-10 18 7Zm20-27 4 5-11 7Z"></path><path fill="#fff" opacity=".85" d="M7 16 13 9 22 5 16 12Z"></path></svg></button><span class="tech-pop" id="info-ac-ruby" hidden=""><a class="tech-info" href="https://www.ruby-lang.org/en/" target="_blank" rel="noopener noreferrer" aria-label="Ruby official site, ruby-lang.org (opens in a new tab)"><strong>Ruby</strong><span class="tech-domain">ruby-lang.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="JavaScript"><button type="button" aria-label="JavaScript" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-js"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="2" fill="#f7df1e"></rect><text x="29" y="27" text-anchor="end" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="#161616">JS</text></svg></button><span class="tech-pop" id="info-ac-js" hidden=""><a class="tech-info" href="https://tc39.es/ecma262/" target="_blank" rel="noopener noreferrer" aria-label="JavaScript official site, tc39.es (opens in a new tab)"><strong>JavaScript</strong><span class="tech-domain">tc39.es<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Frontend</dt><dd><span class="tech-entry" data-name="HTML"><button type="button" aria-label="HTML" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-html"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#e54d25" d="M3 1h26l-2.35 26.6L16 31 5.35 27.6Z"></path><path fill="#f56a31" d="M16 3h10.8l-2 23-8.8 2.7Z"></path><path fill="#fff" d="M7.8 6.3h16.5l-.3 3.2H11.4l.3 4h11.9l-.9 10.4-6.7 2-6.7-2-.5-5H12l.3 2.5 3.7 1 3.7-1 .4-4.7H8.7Z"></path></svg></button><span class="tech-pop" id="info-ac-html" hidden=""><a class="tech-info" href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener noreferrer" aria-label="HTML official site, html.spec.whatwg.org (opens in a new tab)"><strong>HTML</strong><span class="tech-domain">html.spec.whatwg.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="CSS"><button type="button" aria-label="CSS" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-css"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#185bc0" d="M3 1h26l-2.35 26.6L16 31 5.35 27.6Z"></path><path fill="#248bd7" d="M16 3h10.8l-2 23-8.8 2.7Z"></path><path fill="#fff" d="M7.8 6.3h16.4l-.3 3.1-9 4.1h8.6l-.9 10.4-6.6 2-6.7-2-.4-5h3.3l.2 2.5 3.6 1 3.6-1 .4-4.7H8.7l-.3-3.1 9.7-4.1H8.1Z"></path></svg></button><span class="tech-pop" id="info-ac-css" hidden=""><a class="tech-info" href="https://www.w3.org/Style/CSS/" target="_blank" rel="noopener noreferrer" aria-label="CSS official site, w3.org (opens in a new tab)"><strong>CSS</strong><span class="tech-domain">w3.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="React.js"><button type="button" aria-label="React.js" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-react"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g stroke="#03a8d7" fill="none" stroke-width="1.7"><circle cx="16" cy="16" r="2.85" fill="#03a8d7" stroke="none"></circle><ellipse cx="16" cy="16" rx="15" ry="5.9" transform="rotate(0 16 16)"></ellipse><ellipse cx="16" cy="16" rx="15" ry="5.9" transform="rotate(60 16 16)"></ellipse><ellipse cx="16" cy="16" rx="15" ry="5.9" transform="rotate(120 16 16)"></ellipse></g></svg></button><span class="tech-pop" id="info-ac-react" hidden=""><a class="tech-info" href="https://react.dev/" target="_blank" rel="noopener noreferrer" aria-label="React.js official site, react.dev (opens in a new tab)"><strong>React.js</strong><span class="tech-domain">react.dev<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Next.js"><button type="button" aria-label="Next.js" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-next"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5"></circle><path fill="none" stroke="white" stroke-width="2.4" d="M10 23V9.5h.9L25 28M22 9v11"></path></svg></button><span class="tech-pop" id="info-ac-next" hidden=""><a class="tech-info" href="https://nextjs.org/" target="_blank" rel="noopener noreferrer" aria-label="Next.js official site, nextjs.org (opens in a new tab)"><strong>Next.js</strong><span class="tech-domain">nextjs.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Haml"><button type="button" aria-label="Haml" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-haml"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#f9edde"></circle><text x="16" y="24" text-anchor="middle" font-size="24" font-weight="bold" font-style="italic" font-family="Georgia,serif" fill="#705138">H</text></svg></button><span class="tech-pop" id="info-ac-haml" hidden=""><a class="tech-info" href="https://haml.info/" target="_blank" rel="noopener noreferrer" aria-label="Haml official site, haml.info (opens in a new tab)"><strong>Haml</strong><span class="tech-domain">haml.info<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>UI libraries</dt><dd><span class="tech-entry" data-name="Material UI"><button type="button" aria-label="Material UI" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-mui"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#007fff" d="M1 5v14l4 2.4V12l6 3.6L17 12v4.6L11 20v4.5L21 30l10-5.5V15l-4 2.4v4.6l-6 3.3-6-3.3 6-3.4V5l-10 5.6Z"></path><path fill="#00adff" d="M27 8V3.7L31 1v4.6ZM11 20l6-3.4V12l-6 3.6v-5L21 5v13.6L11 24.5Z"></path></svg></button><span class="tech-pop" id="info-ac-mui" hidden=""><a class="tech-info" href="https://mui.com/material-ui/" target="_blank" rel="noopener noreferrer" aria-label="Material UI official site, mui.com (opens in a new tab)"><strong>Material UI</strong><span class="tech-domain">mui.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Tailwind CSS"><button type="button" aria-label="Tailwind CSS" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-tailwind"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#06b6d4" d="M16 6Q10 6 8 12q3-4 7-1c2 1.5 3 4 8 4q6 0 8-6-3 4-7 1c-2-1.5-3-4-8-4Zm-8 11q-6 0-8 6 3-4 7-1c2 1.5 3 4 8 4q6 0 8-6-3 4-7 1c-2-1.5-3-4-8-4Z"></path></svg></button><span class="tech-pop" id="info-ac-tailwind" hidden=""><a class="tech-info" href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer" aria-label="Tailwind CSS official site, tailwindcss.com (opens in a new tab)"><strong>Tailwind CSS</strong><span class="tech-domain">tailwindcss.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Bootstrap"><button type="button" aria-label="Bootstrap" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-bootstrap"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#7912f7" d="M7 4H25C31 4 26 14 32 15v2c-6 1-1 11-7 11H7c-6 0-1-10-7-11v-2C6 14 1 4 7 4Z"></path><text x="16" y="23.3" fill="white" font-family="Arial,sans-serif" font-size="21" text-anchor="middle">B</text></svg></button><span class="tech-pop" id="info-ac-bootstrap" hidden=""><a class="tech-info" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer" aria-label="Bootstrap official site, getbootstrap.com (opens in a new tab)"><strong>Bootstrap</strong><span class="tech-domain">getbootstrap.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Backend</dt><dd><span class="tech-entry" data-name="Ruby on Rails"><button type="button" aria-label="Ruby on Rails" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-rails"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="#d30001"><path d="M3.5 29Q4 1 29 4C14 6 14 17 20 29Z"></path><path d="M0 29v-5h3v5Zm.7-9 1-4.6 2.7.9-1 4.4ZM3.4 12l2.8-3.8 1.9 1.7-2.5 3.3ZM9 5.8l4-2.6 1.1 2.2-4 2.2ZM17.4 2l4.1-.7.4 2-4.2.6ZM25 1.4l4 .8-.2 1.3-4-.6ZM19 25l3-1.5 2 4-3.2 1.5Zm-1.5-7 3-.4.7 3.5-3.2.5Zm.5-3.7 1-3 2.6.9-.9 2.8Zm3-5.6 2.6-1.8 1.1 1.3-2.2 2Z"></path></g></svg></button><span class="tech-pop" id="info-ac-rails" hidden=""><a class="tech-info" href="https://rubyonrails.org/" target="_blank" rel="noopener noreferrer" aria-label="Ruby on Rails official site, rubyonrails.org (opens in a new tab)"><strong>Ruby on Rails</strong><span class="tech-domain">rubyonrails.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Database</dt><dd><span class="tech-entry" data-name="PostgreSQL"><button type="button" aria-label="PostgreSQL" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-postgres"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="#336791" stroke="#fff" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3C7 0-1 1 1.5 11.5S6 26 10.8 20.8L13 19l2 2 2 4 6-5C30 20 38-2 19 2Z" stroke="#183e5e" stroke-width="2.2"></path><path d="M14 3C7 0-1 1 1.5 11.5S6 26 10.8 20.8L13 19l2 2 2 4 6-5C30 20 38-2 19 2Z"></path><path d="M13 19C9 19 9 15 9 10c0-8 11-13 16-1-2 1-2 4-2 6 0 2 1 4 4 3.8 5-1-1 3.4-5 2.2l-.8 5.3c-.9 5.7-6.8 5.8-6.7.5V21c-2 4-12 2.5-7.5 1s3.6-4.6 6.8-2.5Z"></path><path d="M9 10c6-2 6 2 4 9m12-10c-5-.6-5 4-3 12m-7.3.7q1.3-2-1.3-3" fill="none"></path><path d="m12 11 .8.2m10-1-.8.2" stroke-width="1.6"></path></g></svg></button><span class="tech-pop" id="info-ac-postgres" hidden=""><a class="tech-info" href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" aria-label="PostgreSQL official site, postgresql.org (opens in a new tab)"><strong>PostgreSQL</strong><span class="tech-domain">postgresql.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Cache & background jobs</dt><dd><span class="tech-entry" data-name="Redis"><button type="button" aria-label="Redis" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-redis"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g transform="translate(0 11)"><path d="M1 8v3.5l15 6 15-6V8Z" fill="#aa1115"></path><path d="M1 8 16 2l15 6-15 6Z" fill="#ed2e24"></path></g><g transform="translate(0 5.5)"><path d="M1 8v3.5l15 6 15-6V8Z" fill="#aa1115"></path><path d="M1 8 16 2l15 6-15 6Z" fill="#ed2e24"></path></g><g transform="translate(0 0)"><path d="M1 8v3.5l15 6 15-6V8Z" fill="#aa1115"></path><path d="M1 8 16 2l15 6-15 6Z" fill="#ed2e24"></path></g><path fill="#fff" d="m8 7 4.5-1.3L17 7l-4.5 1.4ZM15 10l4.5-1.7 3 1.5-4.6 1.8Zm1-5 3.6-1L23 5l-3.4 1.2Z"></path><path fill="#651115" d="M22 6.4 28 8l-6 1Z"></path></svg></button><span class="tech-pop" id="info-ac-redis" hidden=""><a class="tech-info" href="https://redis.io/" target="_blank" rel="noopener noreferrer" aria-label="Redis official site, redis.io (opens in a new tab)"><strong>Redis</strong><span class="tech-domain">redis.io<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Sidekiq"><button type="button" aria-label="Sidekiq" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-sidekiq"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#b52336"></circle><path fill="white" d="M3 11q13 3 26 0l-3 8-6 2-4-3-4 3-6-2Z"></path><path fill="#8f152c" d="M6 14l8 2q-5 4-8-2m20 0-8 2q5 4 8-2"></path></svg></button><span class="tech-pop" id="info-ac-sidekiq" hidden=""><a class="tech-info" href="https://sidekiq.org/" target="_blank" rel="noopener noreferrer" aria-label="Sidekiq official site, sidekiq.org (opens in a new tab)"><strong>Sidekiq</strong><span class="tech-domain">sidekiq.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Cloud & containers</dt><dd><span class="tech-entry" data-name="AWS"><button type="button" aria-label="AWS" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-aws"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><text x="15" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="500" fill="#232f3e">aws</text><g fill="none" stroke="#ff9900" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21q12 10 25 1m-3-1.5 6-.7-1.6 5"></path></g></svg></button><span class="tech-pop" id="info-ac-aws" hidden=""><a class="tech-info" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="AWS official site, aws.amazon.com (opens in a new tab)"><strong>AWS</strong><span class="tech-domain">aws.amazon.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Docker"><button type="button" aria-label="Docker" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-docker"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="#1387e9"><rect x="2" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="7" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="12" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="17" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="7" y="7" width="4.2" height="4.2" rx=".35"></rect><rect x="12" y="7" width="4.2" height="4.2" rx=".35"></rect><rect x="12" y="2" width="4.2" height="4.2" rx=".35"></rect><path d="M.5 17.2h18.2q3 0 5-2-2.6-3.4-1-7c3 1 4 3.3 4.2 4.8 2-.6 3.4-.3 5 .7q-1 4.3-6.4 4.1Q21 29 11 29 .5 29 .5 17.2Z"></path><circle cx="6" cy="21.5" r="1.1" fill="#fff"></circle></g></svg></button><span class="tech-pop" id="info-ac-docker" hidden=""><a class="tech-info" href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" aria-label="Docker official site, docker.com (opens in a new tab)"><strong>Docker</strong><span class="tech-domain">docker.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>CI/CD automation</dt><dd><span class="tech-entry" data-name="Buildkite"><button type="button" aria-label="Buildkite" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-buildkite"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#30b167" d="m1 7 10 5v13L1 20Zm20 5 10-5v13l-10 5Z"></path><path fill="#14cc80" d="m11 12 10-5v13l-10 5Z"></path><path fill="#80eca9" d="M1 7l10-5 10 5-10 5Z"></path></svg></button><span class="tech-pop" id="info-ac-buildkite" hidden=""><a class="tech-info" href="https://buildkite.com/" target="_blank" rel="noopener noreferrer" aria-label="Buildkite official site, buildkite.com (opens in a new tab)"><strong>Buildkite</strong><span class="tech-domain">buildkite.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Deployment & monitoring</dt><dd><span class="tech-entry" data-name="Rollback"><button type="button" aria-label="Rollback" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-rollback" aria-describedby="info-ac-rollback-note"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g stroke="#bf6200" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v8h8M4 13a12 12 0 1 1 2 10M16 9v8l5 3"></path></g></svg></button><span class="tech-pop" id="info-ac-rollback" hidden=""><span class="tech-info"><strong>Rollback</strong><span id="info-ac-rollback-note">Deployment &amp; monitoring</span></span></span></span></dd></div>
+<div><dt>Automated testing</dt><dd><span class="tech-entry" data-name="RSpec"><button type="button" aria-label="RSpec" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-rspec"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="#2fc1d5" stroke-width="4"></circle><path d="m6 15 5-6h10l5 6-10 10Z" fill="#e84049"></path><path fill="#ff949a" d="m6 15 5-6 2 6 3-6 3 6 2-6 5 6Z"></path><path d="m13 15 3 10 3-10Z" fill="#a91132"></path></svg></button><span class="tech-pop" id="info-ac-rspec" hidden=""><a class="tech-info" href="https://rspec.info/" target="_blank" rel="noopener noreferrer" aria-label="RSpec official site, rspec.info (opens in a new tab)"><strong>RSpec</strong><span class="tech-domain">rspec.info<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Argus"><button type="button" aria-label="Argus" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-argus" aria-describedby="info-ac-argus-note"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g stroke="#017c75" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h12m-9 0v10L4 26q-1 3 3 3h18q4 0 3-3l-9-13V3M9 19q4-2 7 0t7 0"></path><path d="M15 24h.1m5-1h.1" stroke-width="3"></path></g></svg></button><span class="tech-pop" id="info-ac-argus" hidden=""><span class="tech-info"><strong>Argus</strong><span id="info-ac-argus-note">Automated testing</span></span></span></span></dd></div>
+<div><dt>Version control</dt><dd><span class="tech-entry" data-name="GitHub"><button type="button" aria-label="GitHub" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-github"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5" fill="#18191d"></circle><path fill="#fff" d="M12 31v-3c-6 1.2-5-2-8-3.8-1.8-1.3.6-1.6 2.3-.2 2.4 2.6 4 2 5.8 1.5 0-.9.4-1.8 1-2.5C4 22.2 4 14 7 10.4 6.7 9 6.5 7.6 7.4 5.7c1.7-.1 3.6.7 5.1 1.9a16 16 0 0 1 7 0c1.6-1.2 3.5-2 5.2-1.9.7 1.9.6 3.3.2 4.7 3.2 4 3 11.5-6 12.6 1 .8 1.3 2.4 1.3 4v4Q16 32 12 31Z"></path></svg></button><span class="tech-pop" id="info-ac-github" hidden=""><a class="tech-info" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub official site, github.com (opens in a new tab)"><strong>GitHub</strong><span class="tech-domain">github.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Development & review</dt><dd><span class="tech-entry" data-name="Claude Code"><button type="button" aria-label="Claude Code" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-claude"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path d="M1 16l.4-3.2 11 2-8.9-6.4 1.9-2.2 8 6.9L10 2l3.5-.8 2.3 11.1L18.4.8l3.2.9-3.5 11L26 5l2.2 2.7-8.8 6.6 11-2.8.7 3.5-11.7 1.5L31 20l-1.4 3.4-10.4-5.2 7.2 9-2.9 1.9-6-10L19 31l-3.6.3.1-11.1L10.3 30l-3-1.9 6.6-9.1-10.5 5L2 21l11-3.9Z" fill="#d57655"></path></svg></button><span class="tech-pop" id="info-ac-claude" hidden=""><a class="tech-info" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer" aria-label="Claude Code official site, code.claude.com (opens in a new tab)"><strong>Claude Code</strong><span class="tech-domain">code.claude.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="CodeRabbit"><button type="button" aria-label="CodeRabbit" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-coderabbit"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#ff570a" d="M1 6q10-1 17 6L12 2q9 0 14 14 4 2 5 6c.4 4-4 6-9 6H8c-4 0-5-5-1-8l6-4Q3 13 1 6Z"></path><circle cx="24" cy="20" r="1.45" fill="#fff"></circle></svg></button><span class="tech-pop" id="info-ac-coderabbit" hidden=""><a class="tech-info" href="https://www.coderabbit.ai/" target="_blank" rel="noopener noreferrer" aria-label="CodeRabbit official site, coderabbit.ai (opens in a new tab)"><strong>CodeRabbit</strong><span class="tech-domain">coderabbit.ai<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Planning & documentation</dt><dd><span class="tech-entry" data-name="Jira"><button type="button" aria-label="Jira" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-jira"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#1868db" d="M12 2h16Q30 2 30 4v15a6 6 0 0 1-6-6V8h-6a6 6 0 0 1-6-6Z"></path><path fill="#257ff5" d="M6 8.5h15.5q2 0 2 2V25a6 6 0 0 1-6-6v-4.5H12a6 6 0 0 1-6-6Z"></path><path fill="#4291ff" d="M0 15h15q2 0 2 2v14a6 6 0 0 1-6-6v-4H6a6 6 0 0 1-6-6Z"></path></svg></button><span class="tech-pop" id="info-ac-jira" hidden=""><a class="tech-info" href="https://www.atlassian.com/software/jira" target="_blank" rel="noopener noreferrer" aria-label="Jira official site, atlassian.com (opens in a new tab)"><strong>Jira</strong><span class="tech-domain">atlassian.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Confluence"><button type="button" aria-label="Confluence" class="tech-trigger" aria-expanded="false" aria-controls="info-ac-confluence"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#1354b9" d="M1 23l4-7c6-7 12 3 22 4l-4 9c-8-3-12-9-16.5-2Z"></path><path fill="#267fff" d="m31 9-4 7c-6 7-12-3-22-4l4-9c8 3 12 9 16.5 2Z"></path></svg></button><span class="tech-pop" id="info-ac-confluence" hidden=""><a class="tech-info" href="https://www.atlassian.com/software/confluence" target="_blank" rel="noopener noreferrer" aria-label="Confluence official site, atlassian.com (opens in a new tab)"><strong>Confluence</strong><span class="tech-domain">atlassian.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div></dl>
+</details></article>
+
+<article class="job">
+<div class="job-head"><div class="company"><span class="company-mark je" aria-hidden="true"></span><h3>Jeonsoft Corporation</h3></div><span class="dates">Mar 2021 – Sep 2025</span></div>
+<h4>Software Developer</h4>
+<p>I led a team of three developers and built payroll, timekeeping, and employee self-service features for clients.</p>
+<details><summary><span class="more">View tech stack</span><span class="less">Hide tech stack</span></summary>
+<dl class="stack"><div><dt>Frontend</dt><dd><span class="tech-entry" data-name="HTML"><button type="button" aria-label="HTML" class="tech-trigger" aria-expanded="false" aria-controls="info-je-html"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#e54d25" d="M3 1h26l-2.35 26.6L16 31 5.35 27.6Z"></path><path fill="#f56a31" d="M16 3h10.8l-2 23-8.8 2.7Z"></path><path fill="#fff" d="M7.8 6.3h16.5l-.3 3.2H11.4l.3 4h11.9l-.9 10.4-6.7 2-6.7-2-.5-5H12l.3 2.5 3.7 1 3.7-1 .4-4.7H8.7Z"></path></svg></button><span class="tech-pop" id="info-je-html" hidden=""><a class="tech-info" href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener noreferrer" aria-label="HTML official site, html.spec.whatwg.org (opens in a new tab)"><strong>HTML</strong><span class="tech-domain">html.spec.whatwg.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="CSS"><button type="button" aria-label="CSS" class="tech-trigger" aria-expanded="false" aria-controls="info-je-css"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#185bc0" d="M3 1h26l-2.35 26.6L16 31 5.35 27.6Z"></path><path fill="#248bd7" d="M16 3h10.8l-2 23-8.8 2.7Z"></path><path fill="#fff" d="M7.8 6.3h16.4l-.3 3.1-9 4.1h8.6l-.9 10.4-6.6 2-6.7-2-.4-5h3.3l.2 2.5 3.6 1 3.6-1 .4-4.7H8.7l-.3-3.1 9.7-4.1H8.1Z"></path></svg></button><span class="tech-pop" id="info-je-css" hidden=""><a class="tech-info" href="https://www.w3.org/Style/CSS/" target="_blank" rel="noopener noreferrer" aria-label="CSS official site, w3.org (opens in a new tab)"><strong>CSS</strong><span class="tech-domain">w3.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="JavaScript"><button type="button" aria-label="JavaScript" class="tech-trigger" aria-expanded="false" aria-controls="info-je-js"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="2" fill="#f7df1e"></rect><text x="29" y="27" text-anchor="end" font-family="Arial,sans-serif" font-weight="bold" font-size="17" fill="#161616">JS</text></svg></button><span class="tech-pop" id="info-je-js" hidden=""><a class="tech-info" href="https://tc39.es/ecma262/" target="_blank" rel="noopener noreferrer" aria-label="JavaScript official site, tc39.es (opens in a new tab)"><strong>JavaScript</strong><span class="tech-domain">tc39.es<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>UI libraries</dt><dd><span class="tech-entry" data-name="Webix"><button type="button" aria-label="Webix" class="tech-trigger" aria-expanded="false" aria-controls="info-je-webix"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><rect fill="#009b92" x="1" y="1" width="30" height="30" rx="7"></rect><path d="m5 10 5.5 13L16 11l5.5 12L27 10" stroke-width="3.6" stroke="#fff" fill="none" stroke-linejoin="round"></path></svg></button><span class="tech-pop" id="info-je-webix" hidden=""><a class="tech-info" href="https://webix.com/" target="_blank" rel="noopener noreferrer" aria-label="Webix official site, webix.com (opens in a new tab)"><strong>Webix</strong><span class="tech-domain">webix.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Bootstrap"><button type="button" aria-label="Bootstrap" class="tech-trigger" aria-expanded="false" aria-controls="info-je-bootstrap"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#7912f7" d="M7 4H25C31 4 26 14 32 15v2c-6 1-1 11-7 11H7c-6 0-1-10-7-11v-2C6 14 1 4 7 4Z"></path><text x="16" y="23.3" fill="white" font-family="Arial,sans-serif" font-size="21" text-anchor="middle">B</text></svg></button><span class="tech-pop" id="info-je-bootstrap" hidden=""><a class="tech-info" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer" aria-label="Bootstrap official site, getbootstrap.com (opens in a new tab)"><strong>Bootstrap</strong><span class="tech-domain">getbootstrap.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Backend</dt><dd><span class="tech-entry" data-name="Node.js"><button type="button" aria-label="Node.js" class="tech-trigger" aria-expanded="false" aria-controls="info-je-node"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#438833" d="M16 0 30 8v16l-14 8L2 24V8Z"></path><path fill="#6ebf55" d="M16 0 30 8 16 32Z"></path><path fill="#529e40" d="M2 8l14-8v32Z"></path><text x="16" y="21" font-size="14" fill="white" text-anchor="middle" font-weight="bold" font-family="Arial,sans-serif">JS</text></svg></button><span class="tech-pop" id="info-je-node" hidden=""><a class="tech-info" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer" aria-label="Node.js official site, nodejs.org (opens in a new tab)"><strong>Node.js</strong><span class="tech-domain">nodejs.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Express.js"><button type="button" aria-label="Express.js" class="tech-trigger" aria-expanded="false" aria-controls="info-je-express"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><text x="15" y="22.5" font-size="25" font-weight="300" fill="#1d2433" text-anchor="middle" font-family="Arial,sans-serif">ex</text></svg></button><span class="tech-pop" id="info-je-express" hidden=""><a class="tech-info" href="https://expressjs.com/" target="_blank" rel="noopener noreferrer" aria-label="Express.js official site, expressjs.com (opens in a new tab)"><strong>Express.js</strong><span class="tech-domain">expressjs.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Ruby on Rails"><button type="button" aria-label="Ruby on Rails" class="tech-trigger" aria-expanded="false" aria-controls="info-je-rails"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="#d30001"><path d="M3.5 29Q4 1 29 4C14 6 14 17 20 29Z"></path><path d="M0 29v-5h3v5Zm.7-9 1-4.6 2.7.9-1 4.4ZM3.4 12l2.8-3.8 1.9 1.7-2.5 3.3ZM9 5.8l4-2.6 1.1 2.2-4 2.2ZM17.4 2l4.1-.7.4 2-4.2.6ZM25 1.4l4 .8-.2 1.3-4-.6ZM19 25l3-1.5 2 4-3.2 1.5Zm-1.5-7 3-.4.7 3.5-3.2.5Zm.5-3.7 1-3 2.6.9-.9 2.8Zm3-5.6 2.6-1.8 1.1 1.3-2.2 2Z"></path></g></svg></button><span class="tech-pop" id="info-je-rails" hidden=""><a class="tech-info" href="https://rubyonrails.org/" target="_blank" rel="noopener noreferrer" aria-label="Ruby on Rails official site, rubyonrails.org (opens in a new tab)"><strong>Ruby on Rails</strong><span class="tech-domain">rubyonrails.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Database</dt><dd><span class="tech-entry" data-name="Microsoft SQL Server (MSSQL)"><button type="button" aria-label="Microsoft SQL Server (MSSQL)" class="tech-trigger" aria-expanded="false" aria-controls="info-je-mssql"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="none" stroke-linejoin="round" stroke-width="1.1"><path stroke="#677381" d="M7 17Q27 15 26 3L5 8q14 7 21 17L7 31q8-14 17-22M5 8l20-2-16 5 13-.7-8 4m12 11L12 23l12-1-8-3 4-.2-12 11"></path><path stroke="#cc1420" d="M6 31C29 19 2 6 28 1 17 14 7 7 5 20L26 13C15 21 14 22 6 31ZM5 20l5-7 7 3 4-10-7 5 13-9M7 16l14-5-6 10 6-3"></path></g></svg></button><span class="tech-pop" id="info-je-mssql" hidden=""><a class="tech-info" href="https://www.microsoft.com/en-us/sql-server" target="_blank" rel="noopener noreferrer" aria-label="Microsoft SQL Server (MSSQL) official site, microsoft.com (opens in a new tab)"><strong>Microsoft SQL Server (MSSQL)</strong><span class="tech-domain">microsoft.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Infrastructure</dt><dd><span class="tech-entry" data-name="Docker"><button type="button" aria-label="Docker" class="tech-trigger" aria-expanded="false" aria-controls="info-je-docker"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="#1387e9"><rect x="2" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="7" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="12" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="17" y="12" width="4.2" height="4.2" rx=".35"></rect><rect x="7" y="7" width="4.2" height="4.2" rx=".35"></rect><rect x="12" y="7" width="4.2" height="4.2" rx=".35"></rect><rect x="12" y="2" width="4.2" height="4.2" rx=".35"></rect><path d="M.5 17.2h18.2q3 0 5-2-2.6-3.4-1-7c3 1 4 3.3 4.2 4.8 2-.6 3.4-.3 5 .7q-1 4.3-6.4 4.1Q21 29 11 29 .5 29 .5 17.2Z"></path><circle cx="6" cy="21.5" r="1.1" fill="#fff"></circle></g></svg></button><span class="tech-pop" id="info-je-docker" hidden=""><a class="tech-info" href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" aria-label="Docker official site, docker.com (opens in a new tab)"><strong>Docker</strong><span class="tech-domain">docker.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="Apache Tomcat"><button type="button" aria-label="Apache Tomcat" class="tech-trigger" aria-expanded="false" aria-controls="info-je-tomcat"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g stroke="#261a0a" stroke-width="1.4" stroke-linejoin="round"><path fill="#f4bb32" d="M4 4 14 10h5L28 4l-2 14 4 5q-14 9-28 0l5-5Z"></path><path fill="#ffde80" d="M9 19q6-5 14 0l4 5q-10 6-22 0Z"></path><path d="M9 14l4 2m6 0 4-2m-9 5h4l-2 2Z"></path><path fill="none" d="M16 21q-1 5-5 2m5-2q1 5 5 2M9 21 0 19m9 4-9 1m23-3 9-2m-9 4 9 1"></path></g></svg></button><span class="tech-pop" id="info-je-tomcat" hidden=""><a class="tech-info" href="https://tomcat.apache.org/" target="_blank" rel="noopener noreferrer" aria-label="Apache Tomcat official site, tomcat.apache.org (opens in a new tab)"><strong>Apache Tomcat</strong><span class="tech-domain">tomcat.apache.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Version control</dt><dd><span class="tech-entry" data-name="Sourcetree"><button type="button" aria-label="Sourcetree" class="tech-trigger" aria-expanded="false" aria-controls="info-je-sourcetree"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#1268ee" fill-rule="evenodd" d="M16 1a12 12 0 0 0-4 23.3V31h8v-6.7A12 12 0 0 0 16 1Zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"></path></svg></button><span class="tech-pop" id="info-je-sourcetree" hidden=""><a class="tech-info" href="https://www.sourcetreeapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Sourcetree official site, sourcetreeapp.com (opens in a new tab)"><strong>Sourcetree</strong><span class="tech-domain">sourcetreeapp.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></dd></div>
+<div><dt>Testing</dt><dd><span class="tech-entry" data-name="Manual testing"><button type="button" aria-label="Manual testing" class="tech-trigger" aria-expanded="false" aria-controls="info-je-manual" aria-describedby="info-je-manual-note"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g stroke="#2660cf" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6H6v23h20V6h-5M11 3h10v6H11zM11 18l4 4 6-8"></path></g></svg></button><span class="tech-pop" id="info-je-manual" hidden=""><span class="tech-info"><strong>Manual testing</strong><span id="info-je-manual-note">Testing practice</span></span></span></span></dd></div></dl>
+</details></article>
+</div></section></div>
+<section id="projects" class="wrapper" aria-labelledby="projectshead">
+<div class="section-head"><h2 id="projectshead">Personal projects</h2></div>
+<article class="project">
+<figure class="visual" aria-label="Illustrative TechHub storefront preview">
+<div class="mock" aria-hidden="true"><div class="mock-top"><b>Tech<em>Hub</em></b><span>Home Products Orders</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 3h3l3 13h12l2-9H6M10 20h.2M18 20h.2"/></svg></div>
+<div class="store"><div class="store-copy"><b>Power Up Your<br>Next Build.</b><span>Explore products</span></div>
+<div class="laptop"><canvas width="610" height="372" id="wallpaper"></canvas></div></div></div>
+</figure>
+<div><h3>TechHub</h3><div class="tools"><span class="tech-entry" data-name="Ruby on Rails"><button type="button" aria-label="Ruby on Rails" class="tech-trigger" aria-expanded="false" aria-controls="info-techhub-rails"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="#d30001"><path d="M3.5 29Q4 1 29 4C14 6 14 17 20 29Z"></path><path d="M0 29v-5h3v5Zm.7-9 1-4.6 2.7.9-1 4.4ZM3.4 12l2.8-3.8 1.9 1.7-2.5 3.3ZM9 5.8l4-2.6 1.1 2.2-4 2.2ZM17.4 2l4.1-.7.4 2-4.2.6ZM25 1.4l4 .8-.2 1.3-4-.6ZM19 25l3-1.5 2 4-3.2 1.5Zm-1.5-7 3-.4.7 3.5-3.2.5Zm.5-3.7 1-3 2.6.9-.9 2.8Zm3-5.6 2.6-1.8 1.1 1.3-2.2 2Z"></path></g></svg></button><span class="tech-pop" id="info-techhub-rails" hidden=""><a class="tech-info" href="https://rubyonrails.org/" target="_blank" rel="noopener noreferrer" aria-label="Ruby on Rails official site, rubyonrails.org (opens in a new tab)"><strong>Ruby on Rails</strong><span class="tech-domain">rubyonrails.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="React"><button type="button" aria-label="React" class="tech-trigger" aria-expanded="false" aria-controls="info-techhub-react"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g stroke="#03a8d7" fill="none" stroke-width="1.7"><circle cx="16" cy="16" r="2.85" fill="#03a8d7" stroke="none"></circle><ellipse cx="16" cy="16" rx="15" ry="5.9" transform="rotate(0 16 16)"></ellipse><ellipse cx="16" cy="16" rx="15" ry="5.9" transform="rotate(60 16 16)"></ellipse><ellipse cx="16" cy="16" rx="15" ry="5.9" transform="rotate(120 16 16)"></ellipse></g></svg></button><span class="tech-pop" id="info-techhub-react" hidden=""><a class="tech-info" href="https://react.dev/" target="_blank" rel="noopener noreferrer" aria-label="React official site, react.dev (opens in a new tab)"><strong>React</strong><span class="tech-domain">react.dev<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="PostgreSQL"><button type="button" aria-label="PostgreSQL" class="tech-trigger" aria-expanded="false" aria-controls="info-techhub-postgres"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><g fill="#336791" stroke="#fff" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3C7 0-1 1 1.5 11.5S6 26 10.8 20.8L13 19l2 2 2 4 6-5C30 20 38-2 19 2Z" stroke="#183e5e" stroke-width="2.2"></path><path d="M14 3C7 0-1 1 1.5 11.5S6 26 10.8 20.8L13 19l2 2 2 4 6-5C30 20 38-2 19 2Z"></path><path d="M13 19C9 19 9 15 9 10c0-8 11-13 16-1-2 1-2 4-2 6 0 2 1 4 4 3.8 5-1-1 3.4-5 2.2l-.8 5.3c-.9 5.7-6.8 5.8-6.7.5V21c-2 4-12 2.5-7.5 1s3.6-4.6 6.8-2.5Z"></path><path d="M9 10c6-2 6 2 4 9m12-10c-5-.6-5 4-3 12m-7.3.7q1.3-2-1.3-3" fill="none"></path><path d="m12 11 .8.2m10-1-.8.2" stroke-width="1.6"></path></g></svg></button><span class="tech-pop" id="info-techhub-postgres" hidden=""><a class="tech-info" href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer" aria-label="PostgreSQL official site, postgresql.org (opens in a new tab)"><strong>PostgreSQL</strong><span class="tech-domain">postgresql.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></div>
+<p>An online shop for laptops and PC components. Customers can browse products, manage their cart, check out, and track past orders.</p>
+<div class="project-actions"><a class="btn blue" href="https://noel-llosa.vercel.app/" target="_blank" rel="noopener noreferrer" >Live demo</a><a class="code" href="https://github.com/noel-0130/e-commerce-frontend" target="_blank" rel="noopener noreferrer" >Frontend code</a><a class="code" href="https://github.com/noel-0130/e-commerce-backend" target="_blank" rel="noopener noreferrer" >API code</a></div></div>
+</article>
+<article class="project alt">
+<figure class="visual" aria-label="Illustrative DevFlow board with sample tasks">
+<div class="mock board" aria-hidden="true"><aside><b>DevFlow</b><span>Projects</span><span class="active">Board</span><span>Issues</span><span>Settings</span></aside>
+<div class="tasks"><div class="mock-top"><b>Project board</b><span>+ New issue</span></div><div class="columns">
+<div class="column"><b>To do</b><div>Update docs</div><div>Improve filters</div></div>
+<div class="column" style="--state:#3569ff"><b>In progress</b><div>Design issue form</div><div>Review changes</div></div>
+<div class="column" style="--state:#149967"><b>Done</b><div>Set up workspace</div></div>
+</div></div></div></figure>
+<div><h3>DevFlow</h3><div class="tools"><span class="tech-entry" data-name="Next.js"><button type="button" aria-label="Next.js" class="tech-trigger" aria-expanded="false" aria-controls="info-devflow-next"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5"></circle><path fill="none" stroke="white" stroke-width="2.4" d="M10 23V9.5h.9L25 28M22 9v11"></path></svg></button><span class="tech-pop" id="info-devflow-next" hidden=""><a class="tech-info" href="https://nextjs.org/" target="_blank" rel="noopener noreferrer" aria-label="Next.js official site, nextjs.org (opens in a new tab)"><strong>Next.js</strong><span class="tech-domain">nextjs.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="NestJS"><button type="button" aria-label="NestJS" class="tech-trigger" aria-expanded="false" aria-controls="info-devflow-nest"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><path fill="#e0234e" d="M22 0q8 2 5 8 9 12-3 20l1-5q-5 9-17 7c7-2 9-5 10-8-4 4-7 4-11 3 9-3 9-9 5-9l-4 1-1 3-4-1-3-6 6-4 1-3 7-2 4 1q3 0 4 3 4-2 0-8Z"></path><path fill="white" d="m7 10 4-1q-1 3-4 1Z"></path></svg></button><span class="tech-pop" id="info-devflow-nest" hidden=""><a class="tech-info" href="https://nestjs.com/" target="_blank" rel="noopener noreferrer" aria-label="NestJS official site, nestjs.com (opens in a new tab)"><strong>NestJS</strong><span class="tech-domain">nestjs.com<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span><span class="tech-entry" data-name="TypeScript"><button type="button" aria-label="TypeScript" class="tech-trigger" aria-expanded="false" aria-controls="info-devflow-ts"><svg class="tech-mark" width="28" height="28" viewBox="0 0 32 32" fill="#111" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="2" fill="#3178c6"></rect><text x="29" y="27" text-anchor="end" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#fff">TS</text></svg></button><span class="tech-pop" id="info-devflow-ts" hidden=""><a class="tech-info" href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer" aria-label="TypeScript official site, typescriptlang.org (opens in a new tab)"><strong>TypeScript</strong><span class="tech-domain">typescriptlang.org<svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"></path></svg></span></a></span></span></div>
+<p>An issue tracker for software teams to organize work, assign tasks, and follow progress on a shared board.</p>
+<div class="project-actions"><a class="btn blue" href="https://devflow-web-lyart.vercel.app/" target="_blank" rel="noopener noreferrer" >Open app</a><a class="btn" href="https://github.com/noel-0130/noel-flow" target="_blank" rel="noopener noreferrer" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.17c-3.2.71-3.88-1.35-3.88-1.35-.53-1.36-1.28-1.71-1.28-1.71-1.05-.71.08-.7.08-.7 1.15.08 1.77 1.2 1.77 1.2 1.02 1.75 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.28-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.28-.51-1.45.12-3.04 0 0 .96-.31 3.16 1.18a11.4 11.4 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.76.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg> GitHub</a></div><p class="note">Sign in or create an account to explore the app.</p></div>
+</article>
+</section>
+</main>
+<footer id="contact"><div class="wrapper contact-body">
+<div><h2>Get in touch</h2><p>I’m open to software developer roles.</p></div>
+<div class="row"><a href="mailto:noelllosa1998@gmail.com" class="btn blue"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>noelllosa1998@gmail.com</a><a class="code" href="https://github.com/noel-0130" target="_blank" rel="noopener noreferrer" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.17c-3.2.71-3.88-1.35-3.88-1.35-.53-1.36-1.28-1.71-1.28-1.71-1.05-.71.08-.7.08-.7 1.15.08 1.77 1.2 1.77 1.2 1.02 1.75 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.28-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.28-.51-1.45.12-3.04 0 0 .96-.31 3.16 1.18a11.4 11.4 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.76.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a><a class="code" href="https://www.linkedin.com/in/noel-llosa-246563384/" target="_blank" rel="noopener noreferrer" ><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9h3.1v10H5ZM6.56 4.05a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9h3v1.37A3.3 3.3 0 0 1 16.06 8.7C19.21 8.7 20 10.65 20 13.5V19h-3.15v-4.88c0-1.23-.02-2.6-1.61-2.6-1.68 0-2.1 1.28-2.1 2.64V19H10Z"/></svg>LinkedIn</a></div></div>
+</footer>
+<dialog id="resume" aria-labelledby="cvtitle"><div class="toolbar"><button class="btn blue" id="print">Print / Save PDF</button><button class="close" aria-label="Close résumé">×</button></div>
+<article class="cv"><h2 id="cvtitle">Noel Llosa</h2><p class="headline">Software Developer</p>
+<address><a href="mailto:noelllosa1998@gmail.com">noelllosa1998@gmail.com</a><a class="" href="https://github.com/noel-0130" target="_blank" rel="noopener noreferrer" >GitHub</a><a class="" href="https://www.linkedin.com/in/noel-llosa-246563384/" target="_blank" rel="noopener noreferrer" >LinkedIn</a></address>
+<h3>Profile</h3><p>Software developer with five years of experience building and maintaining business applications. I work with Ruby on Rails and JavaScript, customize software for clients, and have led a team of three developers.</p>
+<h3>Experience</h3>
+<h4>Accenture · Custom Software Engineer Senior Analyst</h4>
+<div class="dates">November 2025 – August 2026</div>
+<ul><li>Customized features in a Ruby on Rails application for different tenants and fixed bugs.</li><li>Wrote RSpec tests, reviewed code, and documented features in Confluence.</li><li>Used Buildkite for automated builds and deployments and Rollback for deployment and monitoring.</li></ul>
+<h4>Jeonsoft Corporation · Software Developer</h4>
+<div class="dates">March 2021 – September 2025</div>
+<ul><li>Developed payroll, timekeeping, and employee self-service features for client workflows.</li><li>Improved the interface and resolved issues across payroll, timekeeping, and reports.</li><li>Led three developers, assigned tasks, tracked progress through daily standups, and reported progress to management.</li><li>Provided technical support and coordinated fixes for client issues.</li></ul>
+<h3>Selected skills</h3><p>Ruby, JavaScript, SQL, Ruby on Rails, React, Next.js, Node.js, REST APIs, PostgreSQL, Microsoft SQL Server, Sidekiq, Redis, RSpec, Playwright, Git, Docker, AWS.</p>
+<h3>Personal projects</h3><p><a class="" href="https://noel-llosa.vercel.app/" target="_blank" rel="noopener noreferrer" ><strong>TechHub</strong></a> · E-commerce storefront and Rails API<br><a class="" href="https://devflow-web-lyart.vercel.app/" target="_blank" rel="noopener noreferrer" ><strong>DevFlow</strong></a> · Project management and issue tracking</p>
+<h3>Education</h3><p>BS in Information Technology, Access Computer College · March 2020</p>
+</article></dialog>
+<script>
+const menu = document.querySelector('.menu'), navigation = document.querySelector('#navlinks');
+function toggleMenu(next){
+  navigation.classList.toggle('show', next);
+  menu.setAttribute('aria-expanded', String(next));
+  menu.setAttribute('aria-label',next?'Close menu':'Open menu');
+}
+menu.addEventListener('click',()=>toggleMenu(!navigation.classList.contains('show')));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('show')){toggleMenu(false);menu.focus()}});
+const modal = document.querySelector('#resume');
+document.querySelector('#resumeButton').addEventListener('click',()=>{modal.showModal();modal.scrollTop=0});
+document.querySelector('.close').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal&&e.target.closest('article')===null){
+ const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()
+}});
+document.querySelector('#print').addEventListener('click',()=>window.print());
+const sections=[...navigation.querySelectorAll('a')].map(a=>[a,document.querySelector(a.hash)]);
+const art=document.getElementById('silk');
+function onScroll(){
+ let current=sections.filter(([,s])=>s.getBoundingClientRect().top<window.innerHeight*.36).at(-1);
+ if(window.scrollY+window.innerHeight>document.documentElement.scrollHeight-12)current=sections.at(-1);
+ sections.forEach(pair=>{const a=pair[0];if(pair===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ art.style.setProperty('--shift',Math.min(27,window.scrollY*.07)+'px');
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+onScroll();
+const ink=art.getContext('2d');
+ink.scale(2,2);
+// Cubic boundaries of the satin strip. The two contours fold at different rates.
+const cubic=(p,t)=>[0,1].map(k=>p[k]*(1-t)**3+3*p[k+2]*t*(1-t)**2+3*p[k+4]*t*t*(1-t)+p[k+6]*t**3);
+const palette=stops=>stops.map(([at,h])=>[at,h.match(/../g).map(n=>parseInt(n,16))]);
+function mix(stops,t){
+ let i=1;while(i<stops.length-1 && t>stops[i][0])i++;
+ const [s,a]=stops[i-1],[e,b]=stops[i];
+ return a.map((n,k)=>n+(b[k]-n)*Math.min(1,Math.max(0,(t-s)/(e-s))));
+}
+function material(a,b,outer,inner,sheen,fade=false){
+ const n=680,lo=palette(outer),hi=palette(inner);
+ const shape=new Path2D();shape.moveTo(a[0],a[1]);shape.bezierCurveTo(...a.slice(2));
+ shape.lineTo(b[6],b[7]);shape.bezierCurveTo(b[4],b[5],b[2],b[3],b[0],b[1]);shape.closePath();
+ ink.save();ink.clip(shape);
+ let prevA=cubic(a,0),prevB=cubic(b,0);
+ for(let j=1;j<=n;j++){
+   const t=j/n,p=cubic(a,t),q=cubic(b,t),g=ink.createLinearGradient(...p,...q);
+   const dark=mix(lo,t),light=mix(hi,t);
+   for(const u of [0,.025,.15,.34,.58,.76,.94,.994,1]){
+     const shine=sheen(t,u)+((u===0||u===1) ? .105 : 0);
+     const rgb=dark.map((v,k)=>{const base=v+(light[k]-v)*u;return Math.round(base+shine*(255-base))});
+     g.addColorStop(u,'rgb('+rgb.join(',')+')');
+   }
+   ink.beginPath(); ink.moveTo(...prevA);ink.lineTo(...p);ink.lineTo(...q);ink.lineTo(...prevB);ink.closePath();
+   ink.lineWidth=2.35;ink.fillStyle=g;ink.strokeStyle=g;ink.fill();ink.stroke();prevA=p;prevB=q;
+ }
+ if(fade){
+  const f=ink.createLinearGradient(76,500,613,400);f.addColorStop(0,'#fff');f.addColorStop(.32,'#fffffff8');f.addColorStop(.60,'#ffffff99');f.addColorStop(1,'#ffffff00');ink.fillStyle=f;ink.fillRect(0,0,1100,700)
+ }
+ ink.restore();
+}
+const gleam=(v,w)=>Math.exp(-v*v/(w*w));
+material([543,205,641,47,914,14,1140,110],[508,296,572,153,882,150,1140,387],
+ [[0,'0045ff'],[.27,'427aff'],[.46,'90beff'],[.69,'407bff'],[.96,'0038f5'],[1,'0229f4']],
+ [[0,'00179d'],[.24,'0026ec'],[.39,'064bff'],[.75,'1059ff'],[1,'000eb9']],
+ (t,u)=>.18*gleam(t-.42-.18*u,.18)+.078*gleam(u-.08,.14));
+material([543,205,458,341,737,299,674,447],[508,296,447,421,681,435,620,537],
+ [[0,'4b85ff'],[.2,'002bea'],[.6,'0024df'],[.86,'3067fa'],[1,'84aaff']],
+ [[0,'001080'],[.34,'0019a0'],[.65,'042eda'],[1,'0021cf']],
+ (t,u)=>.32*gleam(t-.6+.42*u,.23));
+material([105,486,310,292,638,534,674,447],[105,655,315,424,545,676,620,537],
+ [[0,'ffffff'],[.29,'609aff'],[.52,'448cff'],[.73,'0953ff'],[.91,'0020dc'],[1,'0021cf']],
+ [[0,'f6fbff'],[.32,'004dff'],[.59,'074efe'],[.81,'002fe5'],[.93,'235afa'],[1,'84aaff']],
+ (t,u)=>.21*gleam(t-.52-.2*u,.13),true);
+const wall=document.querySelector('#wallpaper').getContext('2d');wall.translate(-95,-66);wall.rotate(-.1);wall.drawImage(art,-60,-60,850,565);wall.globalAlpha=.55;wall.rotate(.32);wall.drawImage(art,80,110,830,394);
+</script>
+<script>
+(function setupTechPopovers() {
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const groups = document.querySelectorAll('.tech-entry');
+    const header = document.querySelector('header');
+    let active = null;
+    let timer;
+    let frame;
+    let restoring = false;
+    function close() {
+        window.clearTimeout(timer);
+        if (frame !== undefined)
+            window.cancelAnimationFrame(frame);
+        frame = undefined;
+        if (!active)
+            return;
+        active
+            .querySelector('.tech-trigger')
+            .setAttribute('aria-expanded', 'false');
+        active.querySelector('.tech-pop').hidden = true;
+        active = null;
+    }
+    function position() {
+        frame = undefined;
+        if (!active)
+            return;
+        if (!active.getClientRects().length) {
+            close();
+            return;
+        }
+        const popup = active.querySelector('.tech-pop');
+        const rect = active.getBoundingClientRect();
+        const width = popup.offsetWidth;
+        const spaceAbove = rect.top - (header?.getBoundingClientRect().bottom ?? 0);
+        const spaceBelow = window.innerHeight - rect.bottom;
+        popup.classList.toggle('below', spaceAbove < popup.offsetHeight + 10 && spaceBelow > spaceAbove);
+        const middle = rect.left + rect.width / 2;
+        const edge = document.documentElement.clientWidth - 12 - width;
+        const left = Math.max(12, Math.min(middle - width / 2, edge)) - rect.left;
+        popup.style.left = left + 'px';
+        popup.style.setProperty('--tip', middle - rect.left - left + 'px');
+    }
+    function reflow() {
+        if (active && frame === undefined)
+            frame = window.requestAnimationFrame(position);
+    }
+    function open(group) {
+        window.clearTimeout(timer);
+        if (active === group || restoring)
+            return;
+        close();
+        active = group;
+        group.querySelector('.tech-trigger').setAttribute('aria-expanded', 'true');
+        group.querySelector('.tech-pop').hidden = false;
+        position();
+    }
+    for (const group of groups) {
+        const trigger = group.querySelector('.tech-trigger');
+        const link = group.querySelector('a');
+        group.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'touch')
+                open(group);
+        }, options);
+        group.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'touch' ||
+                active !== group ||
+                group.contains(document.activeElement))
+                return;
+            timer = window.setTimeout(() => {
+                if (active === group)
+                    close();
+            }, 130);
+        }, options);
+        group.addEventListener('focusin', () => open(group), options);
+        group.addEventListener('focusout', (event) => {
+            if (active === group &&
+                !(event.relatedTarget instanceof Node &&
+                    group.contains(event.relatedTarget)))
+                close();
+        }, options);
+        trigger.addEventListener('click', (event) => {
+            open(group);
+            // Keyboard activation selects the link. Tapping the logo only previews it.
+            if (event.detail === 0)
+                link?.focus({ preventScroll: true });
+        }, options);
+    }
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !active)
+            return;
+        const trigger = active.querySelector('.tech-trigger');
+        const restore = active.contains(document.activeElement);
+        if (restore) {
+            restoring = true;
+            trigger.focus({ preventScroll: true });
+            restoring = false;
+        }
+        close();
+    }, options);
+    function outside(event) {
+        if (active &&
+            event.target instanceof Node &&
+            !active.contains(event.target))
+            close();
+    }
+    document.addEventListener('pointerdown', outside, options);
+    document.addEventListener('focusin', outside, options);
+    document.addEventListener('toggle', reflow, { ...options, capture: true });
+    window.addEventListener('resize', reflow, options);
+    window.addEventListener('scroll', reflow, { ...options, passive: true });
+    return () => {
+        controller.abort();
+        close();
+    };
+})();
+</script>
+</body></html>

@@ -1,0 +1,142 @@
+import { TECH, type TechItem } from './techCatalog';
+
+export type TechGroup = {
+  label: string;
+  items: TechItem[];
+};
+
+export type Job = {
+  company: string;
+  mark: 'ac' | 'je';
+  dates: string;
+  title: string;
+  summary: string;
+  stack: TechGroup[];
+};
+
+export const jobs: Job[] = [
+  {
+    company: 'Accenture',
+    mark: 'ac',
+    dates: 'Nov 2025 – Aug 2026',
+    title: 'Custom Software Engineer Senior Analyst',
+    summary:
+      'I adapted a multi-tenant Rails app to different clients’ needs, fixed bugs, wrote RSpec tests, and reviewed code.',
+    stack: [
+      { label: 'Languages', items: [TECH.ruby, TECH.javascript] },
+      { label: 'Frontend', items: [TECH.html, TECH.css, TECH.react, TECH.nextjs, TECH.haml] },
+      { label: 'UI libraries', items: [TECH.materialUi, TECH.tailwind, TECH.bootstrap] },
+      { label: 'Backend', items: [TECH.rails] },
+      { label: 'Database', items: [TECH.postgresql] },
+      { label: 'Cache & background jobs', items: [TECH.redis, TECH.sidekiq] },
+      { label: 'Cloud & containers', items: [TECH.aws, TECH.docker] },
+      { label: 'CI/CD automation', items: [TECH.buildkite] },
+      { label: 'Deployment & monitoring', items: [TECH.rollback] },
+      { label: 'Automated testing', items: [TECH.rspec, TECH.argus] },
+      { label: 'Version control', items: [TECH.github] },
+      { label: 'Development & review', items: [TECH.claudeCode, TECH.coderabbit] },
+      { label: 'Planning & documentation', items: [TECH.jira, TECH.confluence] },
+    ],
+  },
+  {
+    company: 'Jeonsoft Corporation',
+    mark: 'je',
+    dates: 'Mar 2021 – Sep 2025',
+    title: 'Software Developer',
+    summary:
+      'I led a team of three developers and built payroll, timekeeping, and employee self-service features for clients.',
+    stack: [
+      { label: 'Frontend', items: [TECH.html, TECH.css, TECH.javascript] },
+      { label: 'UI libraries', items: [TECH.webix, TECH.bootstrap] },
+      { label: 'Backend', items: [TECH.nodejs, TECH.expressjs, TECH.rails] },
+      { label: 'Database', items: [TECH.mssql] },
+      { label: 'Infrastructure', items: [TECH.docker, TECH.tomcat] },
+      { label: 'Version control', items: [TECH.sourcetree] },
+      { label: 'Testing', items: [TECH.manualTesting] },
+    ],
+  },
+];
+
+export type Project = {
+  name: string;
+  description: string;
+  note?: string;
+  imageAlt: string;
+  image: 'techhub' | 'devflow';
+  tech: TechItem[];
+  actions: { label: string; href: string; kind: 'primary' | 'secondary' | 'github' }[];
+};
+
+export const projects: Project[] = [
+  {
+    name: 'TechHub',
+    description:
+      'An online shop for laptops and PC components. Customers can browse products, manage their cart, check out, and track past orders.',
+    imageAlt: 'Illustrative TechHub storefront preview',
+    image: 'techhub',
+    tech: [TECH.rails, { ...TECH.react, name: 'React' }, TECH.postgresql],
+    actions: [
+      { label: 'Live demo', href: 'https://noel-llosa.vercel.app/', kind: 'primary' },
+      { label: 'Frontend code', href: 'https://github.com/noel-0130/e-commerce-frontend', kind: 'secondary' },
+      { label: 'API code', href: 'https://github.com/noel-0130/e-commerce-backend', kind: 'secondary' },
+    ],
+  },
+  {
+    name: 'DevFlow',
+    description:
+      'An issue tracker for software teams to organize work, assign tasks, and follow progress on a shared board.',
+    note: 'Sign in or create an account to explore the app.',
+    imageAlt: 'Illustrative DevFlow board with sample tasks',
+    image: 'devflow',
+    tech: [TECH.nextjs, TECH.nestjs, TECH.typescript],
+    actions: [
+      { label: 'Open app', href: 'https://devflow-web-lyart.vercel.app/', kind: 'primary' },
+      { label: 'GitHub', href: 'https://github.com/noel-0130/noel-flow', kind: 'github' },
+    ],
+  },
+];
+
+export const profile = {
+  name: 'Noel Llosa',
+  title: 'Software Developer',
+  status: 'Open to work',
+  intro: '5 years building business applications, from payroll systems to multi-tenant web apps.',
+  email: 'noelllosa1998@gmail.com',
+  github: 'https://github.com/noel-0130',
+  linkedin: 'https://www.linkedin.com/in/noel-llosa-246563384/',
+};
+
+export const resume = {
+  headline: 'Software Developer',
+  profile:
+    'Software developer with five years of experience building and maintaining business applications. I work with Ruby on Rails and JavaScript, customize software for clients, and have led a team of three developers.',
+  experience: [
+    {
+      title: 'Accenture — Custom Software Engineer Senior Analyst',
+      dates: 'November 2025 – August 2026',
+      bullets: [
+        'Customized features in a Ruby on Rails application for different tenants and fixed bugs.',
+        'Wrote RSpec tests, reviewed code, and documented features in Confluence.',
+        'Used Buildkite for automated builds and deployments and Rollback for deployment and monitoring.',
+      ],
+    },
+    {
+      title: 'Jeonsoft Corporation — Software Developer',
+      dates: 'March 2021 – September 2025',
+      bullets: [
+        'Developed payroll, timekeeping, and employee self-service features for client workflows.',
+        'Improved the interface and resolved issues across payroll, timekeeping, and reports.',
+        'Led three developers, assigned tasks, tracked progress through daily standups, and reported progress to management.',
+        'Provided technical support and coordinated fixes for client issues.',
+      ],
+    },
+  ],
+  // Text-based skills preserved for the printable resume (per AGENTS.md).
+  skills:
+    'Ruby, JavaScript, SQL, Ruby on Rails, React, Next.js, Node.js, REST APIs, PostgreSQL, Microsoft SQL Server, Sidekiq, Redis, RSpec, Playwright, Git, Docker, AWS.',
+  projects: [
+    { name: 'TechHub', href: 'https://noel-llosa.vercel.app/', note: 'E-commerce storefront and Rails API' },
+    { name: 'DevFlow', href: 'https://devflow-web-lyart.vercel.app/', note: 'Project management and issue tracking' },
+  ],
+  education: 'BS in Information Technology, Access Computer College – March 2020',
+};
