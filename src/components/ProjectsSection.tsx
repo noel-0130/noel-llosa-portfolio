@@ -6,6 +6,7 @@ import devFlowIssueList from '../images/DevFlow/3.png';
 import devFlowBoard from '../images/DevFlow/4.png';
 import devFlowIssueDetail from '../images/DevFlow/5.png';
 import techHubStorefront from '../images/TechHub/1.png';
+import { GitHubIcon } from './Icons';
 import { TechLogo } from './TechLogo';
 
 type ProjectScreenshot = { src: string; alt: string };
@@ -215,7 +216,7 @@ function ProjectDemo({ name, src }: { name: string; src: string }) {
 
   return (
     <>
-      <button type="button" className="btn blue" aria-haspopup="dialog" onClick={openDemo}>
+      <button type="button" className="btn blue" data-icon="play" aria-haspopup="dialog" onClick={openDemo}>
         Watch demo
       </button>
       <dialog ref={dialogRef} className="demo-dialog image-preview-dialog" aria-labelledby={titleId} onClose={() => videoRef.current?.pause()}>
@@ -248,11 +249,13 @@ export function ProjectsSection() {
               {project.actions.map((action) => (
                 <a
                   key={action.label}
-                  className={action.kind === 'secondary' ? 'code' : 'btn blue'}
+                  className={action.kind === 'primary' ? 'btn blue' : 'btn'}
+                  data-icon={action.icon}
                   href={action.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  {action.icon === 'github' && <GitHubIcon />}
                   {action.label}
                 </a>
               ))}

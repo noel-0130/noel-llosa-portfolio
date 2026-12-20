@@ -81,7 +81,12 @@ export type Project = {
   demoVideo?: string;
   image: 'techhub' | 'devflow';
   tech: TechItem[];
-  actions: { label: string; href: string; kind: 'primary' | 'secondary' }[];
+  actions: {
+    label: string;
+    href: string;
+    kind: 'primary' | 'secondary';
+    icon: 'launch' | 'code' | 'server' | 'github';
+  }[];
 };
 
 export const projects: Project[] = [
@@ -102,9 +107,9 @@ export const projects: Project[] = [
       TECH.vitest,
     ],
     actions: [
-      { label: 'Live demo', href: 'https://noel-llosa.vercel.app/', kind: 'primary' },
-      { label: 'Frontend code', href: 'https://github.com/noel-0130/e-commerce-frontend', kind: 'secondary' },
-      { label: 'API code', href: 'https://github.com/noel-0130/e-commerce-backend', kind: 'secondary' },
+      { label: 'Live demo', href: 'https://noel-llosa.vercel.app/', kind: 'primary', icon: 'launch' },
+      { label: 'Frontend code', href: 'https://github.com/noel-0130/e-commerce-frontend', kind: 'secondary', icon: 'code' },
+      { label: 'API code', href: 'https://github.com/noel-0130/e-commerce-backend', kind: 'secondary', icon: 'server' },
     ],
   },
   {
@@ -131,8 +136,8 @@ export const projects: Project[] = [
       TECH.dockerCompose,
     ],
     actions: [
-      { label: 'Open app', href: 'https://devflow-web-lyart.vercel.app/', kind: 'secondary' },
-      { label: 'View source', href: 'https://github.com/noel-0130/noel-flow', kind: 'secondary' },
+      { label: 'Open app', href: 'https://devflow-web-lyart.vercel.app/', kind: 'secondary', icon: 'launch' },
+      { label: 'View source', href: 'https://github.com/noel-0130/noel-flow', kind: 'secondary', icon: 'github' },
     ],
   },
 ];
