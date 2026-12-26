@@ -144,7 +144,7 @@ export const projects: Project[] = [
 
 export const profile = {
   name: 'Noel Llosa',
-  titleLines: ['Backend &', 'Full-Stack Developer'],
+  titleLines: ['Software Engineer'],
   status: 'Open to work',
   intro: 'I have 5 years of experience building business software, from payroll and timekeeping systems to multi-tenant web apps. I focus on backend development with Ruby on Rails.',
   email: 'noelllosa1998@gmail.com',
