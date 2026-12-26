@@ -6,7 +6,7 @@ type ResumeDialogProps = {
   onClose: () => void;
 };
 
-const RESUME_PDF = '/resume/Noel_Llosa_Software_Developer.pdf';
+const RESUME_PDF = '/resume/Noel_Llosa_Software_Engineer_CV.pdf';
 
 export function ResumeDialog({ open, onClose }: ResumeDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -64,7 +64,7 @@ export function ResumeDialog({ open, onClose }: ResumeDialogProps) {
             title={`${profile.name} resume PDF preview`}
           />
           <div className="resume-hover-download">
-            <a className="btn blue" href={RESUME_PDF} download="Noel_Llosa_Software_Developer.pdf" aria-label="Download resume PDF">
+            <a className="btn blue" href={RESUME_PDF} download="Noel_Llosa_Software_Engineer_CV.pdf" aria-label="Download resume PDF">
               <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
                 <path d="M12 3v12" />
                 <path d="m7 11 5 5 5-5" />
