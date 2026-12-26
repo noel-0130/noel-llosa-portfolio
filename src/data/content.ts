@@ -153,9 +153,9 @@ export const profile = {
 };
 
 export const resume = {
-  headline: 'Software Developer',
+  headline: 'Software Engineer',
   profile:
-    'Software developer with five years of experience building and maintaining business applications. I work with Ruby on Rails and JavaScript, customize software for clients, and have led a team of three developers.',
+    'Software Engineer with five years of experience building and maintaining business applications. I work with Ruby on Rails and JavaScript, customize software for clients, and have led a team of three developers.',
   experience: [
     {
       title: 'Accenture — Custom Software Engineer Senior Analyst',
